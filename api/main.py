@@ -11,6 +11,7 @@ from src.explanations import GroundedExplanationGenerator
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.events import router as events_router
+from api.funnel import router as funnel_router
 
 # ============================================================
 # FastAPI application
@@ -51,6 +52,7 @@ FRONTEND_INDEX = FRONTEND_DIST / "index.html"
 API_PATH_PREFIXES = {
     "recommend",
     "events",
+    "analytics",
     "health",
     "docs",
     "redoc",
@@ -182,6 +184,7 @@ def root():
 
 
 app.include_router(events_router)
+app.include_router(funnel_router)
 
 
 @app.get("/health")
