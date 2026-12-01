@@ -11,12 +11,11 @@ import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from src.funnel import funnel_records, product_funnel
+from src.store_data import STORE_DIRS, TABLE_FILES, read_events
 
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 EVENTS_PATH_ENV = "MOTIVE_EVENTS_PATH"
-DEFAULT_EVENTS_PATH = PROJECT_ROOT / "data" / "events.csv"
+DEFAULT_EVENTS_PATH = STORE_DIRS["mock"] / TABLE_FILES["events"]
 
 SortField = Literal[
     "views",
@@ -33,13 +32,24 @@ router = APIRouter(prefix="/analytics", tags=["analytics"])
 
 
 def get_events() -> pd.DataFrame:
-    """Store events from the CSV named by MOTIVE_EVENTS_PATH."""
+    """Store events from the CSV named by MOTIVE_EVENTS_PATH.
+
+    Read through src.store_data.read_events, the same reader the pipeline
+    uses, so mock data and events received through POST /events give the
+    same numbers.
+    """
     path = Path(os.getenv(EVENTS_PATH_ENV) or DEFAULT_EVENTS_PATH)
 
     if not path.is_file():
         raise HTTPException(status_code=503, detail="No event data loaded.")
 
-    return pd.read_csv(path)
+    try:
+        return read_events(path)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Event data is not in the standard event format.",
+        ) from exc
 
 
 def _funnel_or_400(events, start, end, itemids=None) -> pd.DataFrame:

@@ -324,3 +324,68 @@ def test_S2_03_main_app_routes_analytics_to_funnel(monkeypatch):
     missing = client.get("/analytics/nothing-here")
     assert missing.status_code == 404
     assert missing.headers["content-type"].startswith("application/json")
+
+
+# Criterion 12
+MOCK_EVENTS = Path(__file__).resolve().parents[1] / "data" / "mock" / "events.csv"
+
+
+def test_S2_03_default_events_are_the_mock_store(monkeypatch):
+    monkeypatch.delenv(funnel_api.EVENTS_PATH_ENV, raising=False)
+
+    assert funnel_api.DEFAULT_EVENTS_PATH.resolve() == MOCK_EVENTS
+    events = funnel_api.get_events()
+    assert len(events) > 0
+
+
+def test_S2_03_api_counts_match_raw_mock_csv(monkeypatch):
+    monkeypatch.delenv(funnel_api.EVENTS_PATH_ENV, raising=False)
+    client = _app_with_real_events_dependency()
+
+    raw = Counter()
+    with MOCK_EVENTS.open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            raw[(int(row["itemid"]), row["event"])] += 1
+
+    items = {item for item, _ in raw}
+    most_views = max(raw[(i, "view")] for i in items)
+    itemid = min(i for i in items if raw[(i, "view")] == most_views)
+    body = client.get(f"/analytics/products/{itemid}/funnel").json()
+
+    assert body["views"] == raw[(itemid, "view")]
+    assert body["addtocarts"] == raw[(itemid, "addtocart")]
+    assert body["purchases"] == raw[(itemid, "transaction")]
+
+    top = client.get("/analytics/products/funnel", params={"n": 1}).json()
+    assert top["products"][0]["itemid"] == itemid
+
+
+def test_S2_03_file_with_exact_duplicate_row_returns_503(monkeypatch, tmp_path):
+    lines = FIXTURE.read_text().splitlines()
+    duplicated = tmp_path / "events.csv"
+    duplicated.write_text("\n".join(lines + [lines[1]]) + "\n")
+    monkeypatch.setenv(funnel_api.EVENTS_PATH_ENV, str(duplicated))
+    client = _app_with_real_events_dependency()
+
+    response = client.get("/analytics/products/100/funnel")
+    assert response.status_code == 503
+    assert response.json() == {
+        "detail": "Event data is not in the standard event format."
+    }
+
+
+def test_S2_03_non_standard_events_file_returns_503(monkeypatch, tmp_path):
+    bad = tmp_path / "events.csv"
+    bad.write_text(
+        "timestamp,visitorid,event,itemid,transactionid\n"
+        "1441065600,1,view,100,\n"
+    )
+    monkeypatch.setenv(funnel_api.EVENTS_PATH_ENV, str(bad))
+    client = _app_with_real_events_dependency()
+
+    for path in ["/analytics/products/funnel", "/analytics/products/100/funnel"]:
+        response = client.get(path)
+        assert response.status_code == 503
+        assert response.json() == {
+            "detail": "Event data is not in the standard event format."
+        }
