@@ -1,6 +1,7 @@
 # Notebook 02: cells that build the runtime artifacts
 
-Story: Port-retrieval (Sprint 1). Input for Retrain-on-store-data / One-command-rebuild (Sprint 2–3).
+Story: Port-retrieval (Sprint 1). These cells now live in `scripts/build_artifacts.py` (S2-01):
+`python -m scripts.build_artifacts --store mock`.
 
 This file marks which cells of `notebooks/02_data_exploration.ipynb` produce the
 files in `artifacts/`. The notebook itself is copied unchanged (Sprint 1 is copy-only).
