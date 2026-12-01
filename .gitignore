@@ -42,8 +42,9 @@ htmlcov/
 # Training-only artifacts
 artifacts/reranker_training_data.pkl
 
-artifacts/reranker_logistic.pklartifacts/reranker_logistic.pkl
 artifacts/reranker_logistic.pkl
+artifacts/stores/*/reranker_training_data.pkl
+artifacts/stores/*/reranker_logistic.pkl
 
 # Events received through POST /events
 data/received/

@@ -1,0 +1,29 @@
+{
+  "store": "mock",
+  "validation_users": 168,
+  "baseline": {
+    "precision@10": 0.13865030674846623,
+    "recall@10": 0.4081239653325544,
+    "hit_rate@10": 0.7607361963190185,
+    "mrr": 0.4283961437335671,
+    "ndcg@10": 0.32281606111357947,
+    "evaluated_users": 163
+  },
+  "retrained_tree": {
+    "precision@10": 0.15460122699386505,
+    "recall@10": 0.45102979842243646,
+    "hit_rate@10": 0.7914110429447853,
+    "mrr": 0.460056967572305,
+    "ndcg@10": 0.357401351442407,
+    "evaluated_users": 163
+  },
+  "compared_tree": {
+    "precision@10": 0.09815950920245399,
+    "recall@10": 0.2625279968838251,
+    "hit_rate@10": 0.6012269938650306,
+    "mrr": 0.21286882851300026,
+    "ndcg@10": 0.17122930629871935,
+    "evaluated_users": 163
+  },
+  "compared_tree_path": "/Users/krrishmujoo/Library/Application Support/Claude/scratch-workspaces/96860314-8e6d-44b7-b785-ec009b4b1c70/e0cd133e-72a7-4aec-8815-774663dc7ccb/scratch-2026-12-01-380ad9/team/artifacts/reranker_tree.pkl"
+}
