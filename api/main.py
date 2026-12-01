@@ -10,6 +10,8 @@ from src.llm.anthropic_provider import AnthropicProvider
 from src.explanations import GroundedExplanationGenerator
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.events import router as events_router
+
 # ============================================================
 # FastAPI application
 # ============================================================
@@ -48,6 +50,7 @@ FRONTEND_INDEX = FRONTEND_DIST / "index.html"
 # fall through to the single-page-app fallback.
 API_PATH_PREFIXES = {
     "recommend",
+    "events",
     "health",
     "docs",
     "redoc",
@@ -176,6 +179,9 @@ def root():
             "Not built. Run `npm run build` "
             "inside frontend/ to serve the UI here."
     }
+
+
+app.include_router(events_router)
 
 
 @app.get("/health")
