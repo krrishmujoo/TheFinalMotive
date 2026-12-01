@@ -3,14 +3,21 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
 
 import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from src.funnel import funnel_records, product_funnel
+from src.funnel import (
+    default_as_of,
+    funnel_records,
+    product_funnel,
+    to_epoch_ms,
+    trend_records,
+    weekly_change,
+)
 from src.store_data import STORE_DIRS, TABLE_FILES, read_events
 
 
@@ -95,3 +102,49 @@ def single_product_funnel(
 ):
     funnel = _funnel_or_400(events, start, end, itemids=[itemid])
     return funnel_records(funnel)[0]
+
+
+@router.get("/products/trends")
+def product_trends(
+    direction: Literal["rising", "falling"] = "rising",
+    metric: Literal["views", "addtocarts", "purchases"] = "views",
+    n: int = Query(10, ge=1, le=100),
+    as_of: Optional[datetime] = None,
+    min_events: int = Query(5, ge=1),
+    threshold: float = Query(0.2, gt=0),
+    events: pd.DataFrame = Depends(get_events),
+):
+    as_of_ms = to_epoch_ms(as_of) if as_of is not None else default_as_of(events)
+
+    trends = weekly_change(
+        events,
+        as_of=as_of_ms,
+        metric=metric,
+        min_events=min_events,
+        threshold=threshold,
+    )
+
+    if direction == "rising":
+        trends = trends[trends["trend"].isin(["rising", "new"])]
+        trends = trends.sort_values(
+            ["change", "itemid"], ascending=[False, True], kind="mergesort"
+        )
+    else:
+        trends = trends[trends["trend"] == "falling"]
+        trends = trends.sort_values(
+            ["change", "itemid"], ascending=[True, True], kind="mergesort"
+        )
+
+    as_of_text = None
+    if as_of_ms is not None:
+        as_of_text = (
+            datetime.fromtimestamp(as_of_ms / 1000, tz=timezone.utc)
+            .strftime("%Y-%m-%dT%H:%M:%SZ")
+        )
+
+    return {
+        "as_of": as_of_text,
+        "metric": metric,
+        "direction": direction,
+        "products": trend_records(trends.head(n)),
+    }
