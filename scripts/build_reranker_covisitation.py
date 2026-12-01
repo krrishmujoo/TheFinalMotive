@@ -1,263 +1,158 @@
+"""Build the session co-visitation neighbour map (reranker_covisitation.pkl).
+
+    python -m scripts.build_reranker_covisitation            # Retailrocket
+    MOTIVE_STORE=mock python -m scripts.build_reranker_covisitation
+
+Two items are co-visited when one shopper views both in the same session
+(no gap longer than session_gap_minutes). Only events before
+reranker_history_end count, so reranker labels stay unseen.
+Settings come from src/config.py (S2-01); the algorithm is unchanged.
+"""
+
 from collections import Counter, defaultdict
 from itertools import combinations
-from pathlib import Path
 import pickle
 
 import pandas as pd
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-DATA_DIR = PROJECT_ROOT / "data"
-ARTIFACT_DIR = PROJECT_ROOT / "artifacts"
-
-ARTIFACT_DIR.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-events = pd.read_csv(
-    DATA_DIR / "events.csv"
-)
-
-events = events.drop_duplicates().copy()
-
-events["datetime"] = pd.to_datetime(
-    events["timestamp"],
-    unit="ms"
-)
+from src.config import get_config
 
 
-history = events[
-    events["datetime"] < "2015-08-01"
-].copy()
+def load_events(config):
+    """Events with duplicates dropped and a datetime column added."""
+    if config.validate_events:
+        from src.store_data import read_events
 
+        events = read_events(config.events_path)
+    else:
+        events = pd.read_csv(config.events_path)
 
-print(
-    "History rows:",
-    history.shape
-)
+    events = events.drop_duplicates().copy()
 
-history = history.sort_values(
-    [
-        "visitorid",
-        "datetime"
-    ]
-).copy()
-
-
-history["previous_time"] = (
-    history
-    .groupby("visitorid")[
-        "datetime"
-    ]
-    .shift(1)
-)
-
-
-history["gap_minutes"] = (
-    (
-        history["datetime"]
-        - history["previous_time"]
+    events["datetime"] = pd.to_datetime(
+        events["timestamp"],
+        unit="ms"
     )
-    .dt.total_seconds()
-    / 60
-)
+    return events
 
 
-history["new_session"] = (
-    history["previous_time"].isna()
-    |
-    (history["gap_minutes"] > 30)
-)
+def build_covisitation(events, config, verbose=True):
+    log = print if verbose else (lambda *args, **kwargs: None)
 
+    history = events[
+        events["datetime"] < config.reranker_history_end
+    ].copy()
 
-history["session_number"] = (
-    history
-    .groupby("visitorid")[
-        "new_session"
-    ]
-    .cumsum()
-)
+    log("History rows:", history.shape)
 
+    history = history.sort_values(
+        ["visitorid", "datetime"]
+    ).copy()
 
-history["session_id"] = (
-    history["visitorid"].astype(str)
-    + "_"
-    + history[
-        "session_number"
-    ].astype(str)
-)
+    history["previous_time"] = (
+        history.groupby("visitorid")["datetime"].shift(1)
+    )
 
+    history["gap_minutes"] = (
+        (history["datetime"] - history["previous_time"])
+        .dt.total_seconds()
+        / 60
+    )
 
-print(
-    "Sessions:",
-    history[
-        "session_id"
-    ].nunique()
-)
+    history["new_session"] = (
+        history["previous_time"].isna()
+        | (history["gap_minutes"] > config.session_gap_minutes)
+    )
 
-session_items = (
-    history[
-        [
-            "session_id",
-            "itemid"
-        ]
-    ]
-    .drop_duplicates()
-)
+    history["session_number"] = (
+        history.groupby("visitorid")["new_session"].cumsum()
+    )
 
+    history["session_id"] = (
+        history["visitorid"].astype(str)
+        + "_"
+        + history["session_number"].astype(str)
+    )
 
-session_sizes = (
-    session_items
-    .groupby("session_id")
-    ["itemid"]
-    .nunique()
-)
+    log("Sessions:", history["session_id"].nunique())
 
+    session_items = (
+        history[["session_id", "itemid"]]
+        .drop_duplicates()
+    )
 
-print(
-    "\nSession size summary:"
-)
+    session_sizes = (
+        session_items.groupby("session_id")["itemid"].nunique()
+    )
 
-print(
-    session_sizes.describe()
-)
+    log("\nSession size summary:")
+    log(session_sizes.describe())
 
-valid_sessions = session_sizes[
-    (session_sizes >= 2)
-    &
-    (session_sizes <= 20)
-].index
+    valid_sessions = session_sizes[
+        (session_sizes >= config.min_session_items)
+        & (session_sizes <= config.max_session_items)
+    ].index
 
-
-session_items = session_items[
-    session_items[
-        "session_id"
-    ].isin(valid_sessions)
-]
-
-
-print(
-    "\nValid multi-item sessions:",
-    len(valid_sessions)
-)
-
-pair_counts = Counter()
-
-
-grouped_sessions = (
-    session_items
-    .groupby("session_id")[
-        "itemid"
-    ]
-    .apply(list)
-)
-
-
-for i, items in enumerate(
-    grouped_sessions
-):
-
-    items = [
-        int(item)
-        for item in items
+    session_items = session_items[
+        session_items["session_id"].isin(valid_sessions)
     ]
 
-    for item_a, item_b in combinations(
-        items,
-        2
-    ):
-        if item_a == item_b:
-            continue
+    log("\nValid multi-item sessions:", len(valid_sessions))
 
-        pair_counts[
-            (
-                item_a,
-                item_b
-            )
-        ] += 1
+    pair_counts = Counter()
 
-        pair_counts[
-            (
-                item_b,
-                item_a
-            )
-        ] += 1
+    grouped_sessions = (
+        session_items.groupby("session_id")["itemid"].apply(list)
+    )
 
-    if (i + 1) % 100000 == 0:
-        print(
-            f"Processed "
-            f"{i + 1:,} sessions"
+    for i, items in enumerate(grouped_sessions):
+        items = [int(item) for item in items]
+
+        for item_a, item_b in combinations(items, 2):
+            if item_a == item_b:
+                continue
+            pair_counts[(item_a, item_b)] += 1
+            pair_counts[(item_b, item_a)] += 1
+
+        if (i + 1) % 100000 == 0:
+            log(f"Processed {i + 1:,} sessions")
+
+    log("\nDirected item pairs:", len(pair_counts))
+
+    neighbors = defaultdict(list)
+
+    for (source_item, target_item), score in pair_counts.items():
+        neighbors[source_item].append((target_item, float(score)))
+
+    covisitation_neighbor_map = {}
+
+    for item_id, item_neighbors in neighbors.items():
+        item_neighbors.sort(key=lambda x: x[1], reverse=True)
+        covisitation_neighbor_map[int(item_id)] = (
+            item_neighbors[:config.covisitation_top_k]
         )
 
-
-print(
-    "\nDirected item pairs:",
-    len(pair_counts)
-)
-
-neighbors = defaultdict(list)
-
-
-for (
-    source_item,
-    target_item
-), score in pair_counts.items():
-
-    neighbors[
-        source_item
-    ].append(
-        (
-            target_item,
-            float(score)
-        )
+    log(
+        "\nItems with co-visitation neighbors:",
+        len(covisitation_neighbor_map)
     )
-
-TOP_K = 100
-
-
-covisitation_neighbor_map = {}
+    return covisitation_neighbor_map
 
 
-for item_id, item_neighbors in (
-    neighbors.items()
-):
+def main(config=None, events=None):
+    config = config or get_config()
+    if events is None:
+        events = load_events(config)
 
-    item_neighbors.sort(
-        key=lambda x: x[1],
-        reverse=True
-    )
+    covisitation_neighbor_map = build_covisitation(events, config)
 
-    covisitation_neighbor_map[
-        int(item_id)
-    ] = item_neighbors[:TOP_K]
+    config.artifact_dir.mkdir(parents=True, exist_ok=True)
+    with open(config.covisitation_path, "wb") as f:
+        pickle.dump(covisitation_neighbor_map, f)
 
-output_path = (
-    ARTIFACT_DIR
-    / "reranker_covisitation.pkl"
-)
+    print("Saved to:", config.covisitation_path)
+    return covisitation_neighbor_map
 
 
-with open(
-    output_path,
-    "wb"
-) as f:
-
-    pickle.dump(
-        covisitation_neighbor_map,
-        f
-    )
-
-
-print(
-    "\nItems with co-visitation neighbors:",
-    len(
-        covisitation_neighbor_map
-    )
-)
-
-print(
-    "Saved to:",
-    output_path
-)
+if __name__ == "__main__":
+    main()
