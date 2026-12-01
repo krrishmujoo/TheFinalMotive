@@ -1,0 +1,2789 @@
+{
+ "store": "mock",
+ "categories": [
+  {
+   "name": "Bags",
+   "slug": "bags"
+  },
+  {
+   "name": "Bath",
+   "slug": "bath"
+  },
+  {
+   "name": "Bedding",
+   "slug": "bedding"
+  },
+  {
+   "name": "Electronics",
+   "slug": "electronics"
+  },
+  {
+   "name": "Fitness",
+   "slug": "fitness"
+  },
+  {
+   "name": "Garden",
+   "slug": "garden"
+  },
+  {
+   "name": "Home Decor",
+   "slug": "home-decor"
+  },
+  {
+   "name": "Kitchen",
+   "slug": "kitchen"
+  },
+  {
+   "name": "Office",
+   "slug": "office"
+  },
+  {
+   "name": "Outdoor",
+   "slug": "outdoor"
+  },
+  {
+   "name": "Pet",
+   "slug": "pet"
+  },
+  {
+   "name": "Toys",
+   "slug": "toys"
+  }
+ ],
+ "products": [
+  {
+   "itemid": 461686,
+   "name": "Compact Mixing Bowl",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 57.15,
+   "stock": 11,
+   "image": "images/461686.svg"
+  },
+  {
+   "itemid": 285154,
+   "name": "Simple Kettle",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 117.27,
+   "stock": 12,
+   "image": "images/285154.svg"
+  },
+  {
+   "itemid": 267491,
+   "name": "Sturdy Mixing Bowl",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 22.35,
+   "stock": 60,
+   "image": "images/267491.svg"
+  },
+  {
+   "itemid": 291325,
+   "name": "Modern Kettle",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 80.11,
+   "stock": 111,
+   "image": "images/291325.svg"
+  },
+  {
+   "itemid": 32581,
+   "name": "Lightweight Knife Set",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 33.45,
+   "stock": 106,
+   "image": "images/32581.svg"
+  },
+  {
+   "itemid": 114834,
+   "name": "Classic Spatula",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 78.75,
+   "stock": 99,
+   "image": "images/114834.svg"
+  },
+  {
+   "itemid": 368056,
+   "name": "Simple Knife Set",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 116.72,
+   "stock": 81,
+   "image": "images/368056.svg"
+  },
+  {
+   "itemid": 75392,
+   "name": "Sturdy Mixing Bowl 20",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 60.27,
+   "stock": 0,
+   "image": "images/75392.svg"
+  },
+  {
+   "itemid": 442300,
+   "name": "Lightweight Pan",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 84.5,
+   "stock": 44,
+   "image": "images/442300.svg"
+  },
+  {
+   "itemid": 445258,
+   "name": "Bright Knife Set",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 49.49,
+   "stock": 39,
+   "image": "images/445258.svg"
+  },
+  {
+   "itemid": 307322,
+   "name": "Soft Kettle",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 22.55,
+   "stock": 40,
+   "image": "images/307322.svg"
+  },
+  {
+   "itemid": 189197,
+   "name": "Deluxe Cutting Board",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 56.96,
+   "stock": 80,
+   "image": "images/189197.svg"
+  },
+  {
+   "itemid": 155737,
+   "name": "Premium Mixing Bowl",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 42.99,
+   "stock": 52,
+   "image": "images/155737.svg"
+  },
+  {
+   "itemid": 124081,
+   "name": "Soft Spatula",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 40.29,
+   "stock": 47,
+   "image": "images/124081.svg"
+  },
+  {
+   "itemid": 171878,
+   "name": "Premium Pan",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 30.39,
+   "stock": 0,
+   "image": "images/171878.svg"
+  },
+  {
+   "itemid": 339032,
+   "name": "Soft Mixing Bowl",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 82.46,
+   "stock": 33,
+   "image": "images/339032.svg"
+  },
+  {
+   "itemid": 63406,
+   "name": "Sturdy Cutting Board",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 71.7,
+   "stock": 55,
+   "image": "images/63406.svg"
+  },
+  {
+   "itemid": 308026,
+   "name": "Deluxe Pan",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 82.86,
+   "stock": 102,
+   "image": "images/308026.svg"
+  },
+  {
+   "itemid": 40630,
+   "name": "Lightweight Pan 76",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 79.09,
+   "stock": 11,
+   "image": "images/40630.svg"
+  },
+  {
+   "itemid": 42523,
+   "name": "Lightweight Mixing Bowl",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 11.45,
+   "stock": 37,
+   "image": "images/42523.svg"
+  },
+  {
+   "itemid": 250375,
+   "name": "Bright Kettle",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 53.76,
+   "stock": 5,
+   "image": "images/250375.svg"
+  },
+  {
+   "itemid": 12874,
+   "name": "Deluxe Mixing Bowl",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 39.51,
+   "stock": 7,
+   "image": "images/12874.svg"
+  },
+  {
+   "itemid": 180405,
+   "name": "Rustic Cutting Board",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 70.39,
+   "stock": 119,
+   "image": "images/180405.svg"
+  },
+  {
+   "itemid": 43952,
+   "name": "Simple Knife Set 41",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 99.17,
+   "stock": 40,
+   "image": "images/43952.svg"
+  },
+  {
+   "itemid": 342771,
+   "name": "Classic Pan",
+   "category": "Kitchen",
+   "categorySlug": "kitchen",
+   "price": 88.9,
+   "stock": 11,
+   "image": "images/342771.svg"
+  },
+  {
+   "itemid": 187946,
+   "name": "Sturdy Vase",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 80.15,
+   "stock": 60,
+   "image": "images/187946.svg"
+  },
+  {
+   "itemid": 384528,
+   "name": "Simple Cushion",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 63.34,
+   "stock": 54,
+   "image": "images/384528.svg"
+  },
+  {
+   "itemid": 133549,
+   "name": "Simple Wall Clock",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 60.65,
+   "stock": 41,
+   "image": "images/133549.svg"
+  },
+  {
+   "itemid": 366282,
+   "name": "Compact Cushion",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 137.2,
+   "stock": 115,
+   "image": "images/366282.svg"
+  },
+  {
+   "itemid": 255614,
+   "name": "Rustic Lamp",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 145.68,
+   "stock": 32,
+   "image": "images/255614.svg"
+  },
+  {
+   "itemid": 292400,
+   "name": "Sturdy Candle",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 48.11,
+   "stock": 54,
+   "image": "images/292400.svg"
+  },
+  {
+   "itemid": 374130,
+   "name": "Rustic Mirror",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 73.81,
+   "stock": 86,
+   "image": "images/374130.svg"
+  },
+  {
+   "itemid": 16710,
+   "name": "Essential Candle",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 34.75,
+   "stock": 69,
+   "image": "images/16710.svg"
+  },
+  {
+   "itemid": 284176,
+   "name": "Classic Candle",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 110.72,
+   "stock": 37,
+   "image": "images/284176.svg"
+  },
+  {
+   "itemid": 437357,
+   "name": "Premium Vase",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 100.98,
+   "stock": 70,
+   "image": "images/437357.svg"
+  },
+  {
+   "itemid": 186820,
+   "name": "Sturdy Cushion",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 15.83,
+   "stock": 23,
+   "image": "images/186820.svg"
+  },
+  {
+   "itemid": 103816,
+   "name": "Essential Wall Clock",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 24.48,
+   "stock": 18,
+   "image": "images/103816.svg"
+  },
+  {
+   "itemid": 158685,
+   "name": "Soft Lamp",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 139.52,
+   "stock": 54,
+   "image": "images/158685.svg"
+  },
+  {
+   "itemid": 460262,
+   "name": "Essential Wall Clock 59",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 13.19,
+   "stock": 50,
+   "image": "images/460262.svg"
+  },
+  {
+   "itemid": 98667,
+   "name": "Rustic Cushion",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 21.58,
+   "stock": 94,
+   "image": "images/98667.svg"
+  },
+  {
+   "itemid": 260263,
+   "name": "Simple Cushion 44",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 90.04,
+   "stock": 112,
+   "image": "images/260263.svg"
+  },
+  {
+   "itemid": 139918,
+   "name": "Soft Lamp 94",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 82.89,
+   "stock": 40,
+   "image": "images/139918.svg"
+  },
+  {
+   "itemid": 178294,
+   "name": "Deluxe Vase",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 125.68,
+   "stock": 65,
+   "image": "images/178294.svg"
+  },
+  {
+   "itemid": 198436,
+   "name": "Compact Lamp",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 25.2,
+   "stock": 66,
+   "image": "images/198436.svg"
+  },
+  {
+   "itemid": 80667,
+   "name": "Compact Lamp 25",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 111.78,
+   "stock": 79,
+   "image": "images/80667.svg"
+  },
+  {
+   "itemid": 1392,
+   "name": "Essential Vase",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 138.24,
+   "stock": 29,
+   "image": "images/1392.svg"
+  },
+  {
+   "itemid": 192414,
+   "name": "Classic Vase",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 61.93,
+   "stock": 67,
+   "image": "images/192414.svg"
+  },
+  {
+   "itemid": 412917,
+   "name": "Rustic Candle",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 54.4,
+   "stock": 76,
+   "image": "images/412917.svg"
+  },
+  {
+   "itemid": 160665,
+   "name": "Essential Wall Clock 51",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 45.84,
+   "stock": 22,
+   "image": "images/160665.svg"
+  },
+  {
+   "itemid": 25289,
+   "name": "Everyday Wall Clock",
+   "category": "Home Decor",
+   "categorySlug": "home-decor",
+   "price": 70.91,
+   "stock": 6,
+   "image": "images/25289.svg"
+  },
+  {
+   "itemid": 5411,
+   "name": "Everyday Backpack",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 198.41,
+   "stock": 27,
+   "image": "images/5411.svg"
+  },
+  {
+   "itemid": 395853,
+   "name": "Bold Tent",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 92.4,
+   "stock": 62,
+   "image": "images/395853.svg"
+  },
+  {
+   "itemid": 201219,
+   "name": "Essential Cooler",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 106.55,
+   "stock": 88,
+   "image": "images/201219.svg"
+  },
+  {
+   "itemid": 443587,
+   "name": "Sturdy Camp Chair",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 244.52,
+   "stock": 32,
+   "image": "images/443587.svg"
+  },
+  {
+   "itemid": 147420,
+   "name": "Classic Tent",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 218.62,
+   "stock": 89,
+   "image": "images/147420.svg"
+  },
+  {
+   "itemid": 59464,
+   "name": "Everyday Camp Chair",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 229.27,
+   "stock": 72,
+   "image": "images/59464.svg"
+  },
+  {
+   "itemid": 413582,
+   "name": "Deluxe Lantern",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 205.46,
+   "stock": 60,
+   "image": "images/413582.svg"
+  },
+  {
+   "itemid": 321684,
+   "name": "Lightweight Camp Chair",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 18.41,
+   "stock": 18,
+   "image": "images/321684.svg"
+  },
+  {
+   "itemid": 75905,
+   "name": "Deluxe Tent",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 181.03,
+   "stock": 36,
+   "image": "images/75905.svg"
+  },
+  {
+   "itemid": 237984,
+   "name": "Lightweight Backpack",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 157.37,
+   "stock": 83,
+   "image": "images/237984.svg"
+  },
+  {
+   "itemid": 352454,
+   "name": "Bold Hammock",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 190.27,
+   "stock": 99,
+   "image": "images/352454.svg"
+  },
+  {
+   "itemid": 391341,
+   "name": "Compact Camp Chair",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 242.25,
+   "stock": 15,
+   "image": "images/391341.svg"
+  },
+  {
+   "itemid": 430894,
+   "name": "Bright Lantern",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 134.7,
+   "stock": 38,
+   "image": "images/430894.svg"
+  },
+  {
+   "itemid": 137030,
+   "name": "Bright Cooler",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 241.58,
+   "stock": 0,
+   "image": "images/137030.svg"
+  },
+  {
+   "itemid": 459936,
+   "name": "Essential Cooler 55",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 170.32,
+   "stock": 87,
+   "image": "images/459936.svg"
+  },
+  {
+   "itemid": 133751,
+   "name": "Compact Hammock",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 251.73,
+   "stock": 50,
+   "image": "images/133751.svg"
+  },
+  {
+   "itemid": 418951,
+   "name": "Everyday Backpack 73",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 129.51,
+   "stock": 96,
+   "image": "images/418951.svg"
+  },
+  {
+   "itemid": 33030,
+   "name": "Soft Tent",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 41.74,
+   "stock": 30,
+   "image": "images/33030.svg"
+  },
+  {
+   "itemid": 408923,
+   "name": "Soft Camp Chair",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 145.04,
+   "stock": 28,
+   "image": "images/408923.svg"
+  },
+  {
+   "itemid": 452273,
+   "name": "Bright Backpack",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 162.76,
+   "stock": 15,
+   "image": "images/452273.svg"
+  },
+  {
+   "itemid": 62259,
+   "name": "Modern Backpack",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 174.72,
+   "stock": 51,
+   "image": "images/62259.svg"
+  },
+  {
+   "itemid": 92764,
+   "name": "Deluxe Camp Chair",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 75.72,
+   "stock": 119,
+   "image": "images/92764.svg"
+  },
+  {
+   "itemid": 301534,
+   "name": "Sturdy Backpack",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 40.79,
+   "stock": 98,
+   "image": "images/301534.svg"
+  },
+  {
+   "itemid": 333181,
+   "name": "Rustic Cooler",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 50.81,
+   "stock": 38,
+   "image": "images/333181.svg"
+  },
+  {
+   "itemid": 375492,
+   "name": "Essential Backpack",
+   "category": "Outdoor",
+   "categorySlug": "outdoor",
+   "price": 240.64,
+   "stock": 18,
+   "image": "images/375492.svg"
+  },
+  {
+   "itemid": 257040,
+   "name": "Everyday Speaker",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 53.7,
+   "stock": 65,
+   "image": "images/257040.svg"
+  },
+  {
+   "itemid": 359844,
+   "name": "Classic Cable",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 59.82,
+   "stock": 0,
+   "image": "images/359844.svg"
+  },
+  {
+   "itemid": 274947,
+   "name": "Classic Charger",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 207.09,
+   "stock": 71,
+   "image": "images/274947.svg"
+  },
+  {
+   "itemid": 88606,
+   "name": "Soft Speaker",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 155.82,
+   "stock": 95,
+   "image": "images/88606.svg"
+  },
+  {
+   "itemid": 309778,
+   "name": "Soft Power Bank",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 61.82,
+   "stock": 6,
+   "image": "images/309778.svg"
+  },
+  {
+   "itemid": 87557,
+   "name": "Deluxe Speaker",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 175.23,
+   "stock": 34,
+   "image": "images/87557.svg"
+  },
+  {
+   "itemid": 426423,
+   "name": "Classic Headphones",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 161.41,
+   "stock": 45,
+   "image": "images/426423.svg"
+  },
+  {
+   "itemid": 444773,
+   "name": "Compact Webcam",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 24.12,
+   "stock": 83,
+   "image": "images/444773.svg"
+  },
+  {
+   "itemid": 231657,
+   "name": "Compact Webcam 83",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 271.67,
+   "stock": 39,
+   "image": "images/231657.svg"
+  },
+  {
+   "itemid": 36870,
+   "name": "Soft Power Bank 77",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 195.96,
+   "stock": 88,
+   "image": "images/36870.svg"
+  },
+  {
+   "itemid": 129989,
+   "name": "Compact Cable",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 158.64,
+   "stock": 64,
+   "image": "images/129989.svg"
+  },
+  {
+   "itemid": 66974,
+   "name": "Soft Charger",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 121.06,
+   "stock": 30,
+   "image": "images/66974.svg"
+  },
+  {
+   "itemid": 230011,
+   "name": "Deluxe Headphones",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 148.06,
+   "stock": 17,
+   "image": "images/230011.svg"
+  },
+  {
+   "itemid": 73189,
+   "name": "Premium Speaker",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 115.95,
+   "stock": 88,
+   "image": "images/73189.svg"
+  },
+  {
+   "itemid": 284192,
+   "name": "Essential Charger",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 208.55,
+   "stock": 46,
+   "image": "images/284192.svg"
+  },
+  {
+   "itemid": 3675,
+   "name": "Soft Webcam",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 275.66,
+   "stock": 92,
+   "image": "images/3675.svg"
+  },
+  {
+   "itemid": 239333,
+   "name": "Essential Charger 53",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 255.93,
+   "stock": 25,
+   "image": "images/239333.svg"
+  },
+  {
+   "itemid": 268870,
+   "name": "Soft Power Bank 53",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 193.18,
+   "stock": 22,
+   "image": "images/268870.svg"
+  },
+  {
+   "itemid": 386158,
+   "name": "Sturdy Headphones",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 211.19,
+   "stock": 25,
+   "image": "images/386158.svg"
+  },
+  {
+   "itemid": 463788,
+   "name": "Bold Headphones",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 187.78,
+   "stock": 75,
+   "image": "images/463788.svg"
+  },
+  {
+   "itemid": 219389,
+   "name": "Sturdy Power Bank",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 281.36,
+   "stock": 11,
+   "image": "images/219389.svg"
+  },
+  {
+   "itemid": 249207,
+   "name": "Bright Webcam",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 242.06,
+   "stock": 53,
+   "image": "images/249207.svg"
+  },
+  {
+   "itemid": 279866,
+   "name": "Sturdy Webcam",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 284.29,
+   "stock": 95,
+   "image": "images/279866.svg"
+  },
+  {
+   "itemid": 285148,
+   "name": "Sturdy Power Bank 6",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 188.3,
+   "stock": 12,
+   "image": "images/285148.svg"
+  },
+  {
+   "itemid": 292321,
+   "name": "Compact Power Bank",
+   "category": "Electronics",
+   "categorySlug": "electronics",
+   "price": 175.58,
+   "stock": 81,
+   "image": "images/292321.svg"
+  },
+  {
+   "itemid": 370653,
+   "name": "Lightweight Stapler",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 72.74,
+   "stock": 91,
+   "image": "images/370653.svg"
+  },
+  {
+   "itemid": 256853,
+   "name": "Deluxe Desk Lamp",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 84.09,
+   "stock": 94,
+   "image": "images/256853.svg"
+  },
+  {
+   "itemid": 445237,
+   "name": "Compact Stapler",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 60.58,
+   "stock": 11,
+   "image": "images/445237.svg"
+  },
+  {
+   "itemid": 192337,
+   "name": "Bold Stapler",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 61.73,
+   "stock": 88,
+   "image": "images/192337.svg"
+  },
+  {
+   "itemid": 357131,
+   "name": "Bold Stapler 75",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 27.27,
+   "stock": 64,
+   "image": "images/357131.svg"
+  },
+  {
+   "itemid": 159256,
+   "name": "Essential Desk Organizer",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 16.71,
+   "stock": 19,
+   "image": "images/159256.svg"
+  },
+  {
+   "itemid": 335523,
+   "name": "Lightweight Pen Set",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 36.97,
+   "stock": 21,
+   "image": "images/335523.svg"
+  },
+  {
+   "itemid": 365658,
+   "name": "Lightweight Planner",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 71.11,
+   "stock": 112,
+   "image": "images/365658.svg"
+  },
+  {
+   "itemid": 31823,
+   "name": "Compact Pen Set",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 88.85,
+   "stock": 101,
+   "image": "images/31823.svg"
+  },
+  {
+   "itemid": 189376,
+   "name": "Bright Pen Set",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 77.15,
+   "stock": 15,
+   "image": "images/189376.svg"
+  },
+  {
+   "itemid": 233655,
+   "name": "Compact Notebook",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 54.59,
+   "stock": 65,
+   "image": "images/233655.svg"
+  },
+  {
+   "itemid": 146414,
+   "name": "Classic Notebook",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 74.98,
+   "stock": 55,
+   "image": "images/146414.svg"
+  },
+  {
+   "itemid": 75776,
+   "name": "Bright Pen Set 32",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 29.97,
+   "stock": 53,
+   "image": "images/75776.svg"
+  },
+  {
+   "itemid": 162624,
+   "name": "Sturdy Stapler",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 13.51,
+   "stock": 6,
+   "image": "images/162624.svg"
+  },
+  {
+   "itemid": 142024,
+   "name": "Bold Stapler 29",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 75.97,
+   "stock": 80,
+   "image": "images/142024.svg"
+  },
+  {
+   "itemid": 404934,
+   "name": "Bright Notebook",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 59.91,
+   "stock": 80,
+   "image": "images/404934.svg"
+  },
+  {
+   "itemid": 371425,
+   "name": "Simple Planner",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 6.49,
+   "stock": 54,
+   "image": "images/371425.svg"
+  },
+  {
+   "itemid": 137213,
+   "name": "Everyday Planner",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 21.05,
+   "stock": 93,
+   "image": "images/137213.svg"
+  },
+  {
+   "itemid": 235469,
+   "name": "Essential Desk Lamp",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 7.11,
+   "stock": 0,
+   "image": "images/235469.svg"
+  },
+  {
+   "itemid": 268805,
+   "name": "Everyday Notebook",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 56.11,
+   "stock": 115,
+   "image": "images/268805.svg"
+  },
+  {
+   "itemid": 336034,
+   "name": "Deluxe Desk Organizer",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 8.92,
+   "stock": 102,
+   "image": "images/336034.svg"
+  },
+  {
+   "itemid": 340540,
+   "name": "Bright Planner",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 70.4,
+   "stock": 98,
+   "image": "images/340540.svg"
+  },
+  {
+   "itemid": 410678,
+   "name": "Soft Pen Set",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 21.35,
+   "stock": 5,
+   "image": "images/410678.svg"
+  },
+  {
+   "itemid": 234747,
+   "name": "Simple Desk Lamp",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 68.09,
+   "stock": 11,
+   "image": "images/234747.svg"
+  },
+  {
+   "itemid": 296741,
+   "name": "Soft Pen Set 17",
+   "category": "Office",
+   "categorySlug": "office",
+   "price": 67.18,
+   "stock": 2,
+   "image": "images/296741.svg"
+  },
+  {
+   "itemid": 7943,
+   "name": "Deluxe Yoga Mat",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 137.35,
+   "stock": 85,
+   "image": "images/7943.svg"
+  },
+  {
+   "itemid": 214513,
+   "name": "Lightweight Yoga Mat",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 88.59,
+   "stock": 0,
+   "image": "images/214513.svg"
+  },
+  {
+   "itemid": 31593,
+   "name": "Deluxe Foam Roller",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 101.08,
+   "stock": 45,
+   "image": "images/31593.svg"
+  },
+  {
+   "itemid": 461333,
+   "name": "Compact Resistance Band",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 137.32,
+   "stock": 22,
+   "image": "images/461333.svg"
+  },
+  {
+   "itemid": 37032,
+   "name": "Lightweight Resistance Band",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 91.28,
+   "stock": 54,
+   "image": "images/37032.svg"
+  },
+  {
+   "itemid": 205720,
+   "name": "Everyday Dumbbell",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 46.38,
+   "stock": 113,
+   "image": "images/205720.svg"
+  },
+  {
+   "itemid": 133460,
+   "name": "Lightweight Resistance Band 26",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 132.04,
+   "stock": 78,
+   "image": "images/133460.svg"
+  },
+  {
+   "itemid": 147317,
+   "name": "Rustic Water Bottle",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 60.14,
+   "stock": 16,
+   "image": "images/147317.svg"
+  },
+  {
+   "itemid": 347236,
+   "name": "Compact Foam Roller",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 43.26,
+   "stock": 16,
+   "image": "images/347236.svg"
+  },
+  {
+   "itemid": 373091,
+   "name": "Premium Jump Rope",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 87.87,
+   "stock": 116,
+   "image": "images/373091.svg"
+  },
+  {
+   "itemid": 451780,
+   "name": "Modern Yoga Mat",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 35.16,
+   "stock": 49,
+   "image": "images/451780.svg"
+  },
+  {
+   "itemid": 41976,
+   "name": "Premium Dumbbell",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 10.83,
+   "stock": 57,
+   "image": "images/41976.svg"
+  },
+  {
+   "itemid": 31019,
+   "name": "Rustic Yoga Mat",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 82.71,
+   "stock": 27,
+   "image": "images/31019.svg"
+  },
+  {
+   "itemid": 267307,
+   "name": "Premium Resistance Band",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 92.83,
+   "stock": 74,
+   "image": "images/267307.svg"
+  },
+  {
+   "itemid": 5056,
+   "name": "Essential Dumbbell",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 79.59,
+   "stock": 94,
+   "image": "images/5056.svg"
+  },
+  {
+   "itemid": 34934,
+   "name": "Lightweight Water Bottle",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 54.33,
+   "stock": 97,
+   "image": "images/34934.svg"
+  },
+  {
+   "itemid": 325383,
+   "name": "Sturdy Water Bottle",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 129.42,
+   "stock": 106,
+   "image": "images/325383.svg"
+  },
+  {
+   "itemid": 78291,
+   "name": "Sturdy Water Bottle 28",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 48.14,
+   "stock": 96,
+   "image": "images/78291.svg"
+  },
+  {
+   "itemid": 218930,
+   "name": "Modern Jump Rope",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 21.52,
+   "stock": 104,
+   "image": "images/218930.svg"
+  },
+  {
+   "itemid": 308991,
+   "name": "Soft Resistance Band",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 43.6,
+   "stock": 7,
+   "image": "images/308991.svg"
+  },
+  {
+   "itemid": 344364,
+   "name": "Rustic Dumbbell",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 48.06,
+   "stock": 108,
+   "image": "images/344364.svg"
+  },
+  {
+   "itemid": 82030,
+   "name": "Classic Jump Rope",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 120.78,
+   "stock": 99,
+   "image": "images/82030.svg"
+  },
+  {
+   "itemid": 115738,
+   "name": "Simple Yoga Mat",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 86.51,
+   "stock": 61,
+   "image": "images/115738.svg"
+  },
+  {
+   "itemid": 123450,
+   "name": "Modern Water Bottle",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 139.39,
+   "stock": 115,
+   "image": "images/123450.svg"
+  },
+  {
+   "itemid": 124155,
+   "name": "Modern Dumbbell",
+   "category": "Fitness",
+   "categorySlug": "fitness",
+   "price": 98.15,
+   "stock": 90,
+   "image": "images/124155.svg"
+  },
+  {
+   "itemid": 219512,
+   "name": "Modern Toothbrush Holder",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 5.8,
+   "stock": 77,
+   "image": "images/219512.svg"
+  },
+  {
+   "itemid": 376930,
+   "name": "Sturdy Shower Caddy",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 17.28,
+   "stock": 50,
+   "image": "images/376930.svg"
+  },
+  {
+   "itemid": 13142,
+   "name": "Soft Toothbrush Holder",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 46.7,
+   "stock": 118,
+   "image": "images/13142.svg"
+  },
+  {
+   "itemid": 56011,
+   "name": "Soft Toothbrush Holder 65",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 38.62,
+   "stock": 17,
+   "image": "images/56011.svg"
+  },
+  {
+   "itemid": 144958,
+   "name": "Essential Towel",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 61.65,
+   "stock": 58,
+   "image": "images/144958.svg"
+  },
+  {
+   "itemid": 383855,
+   "name": "Rustic Toothbrush Holder",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 18.57,
+   "stock": 18,
+   "image": "images/383855.svg"
+  },
+  {
+   "itemid": 392755,
+   "name": "Bright Towel",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 22.46,
+   "stock": 24,
+   "image": "images/392755.svg"
+  },
+  {
+   "itemid": 179351,
+   "name": "Rustic Toothbrush Holder 58",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 42.0,
+   "stock": 32,
+   "image": "images/179351.svg"
+  },
+  {
+   "itemid": 121405,
+   "name": "Deluxe Toothbrush Holder",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 52.82,
+   "stock": 101,
+   "image": "images/121405.svg"
+  },
+  {
+   "itemid": 387476,
+   "name": "Modern Robe",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 62.22,
+   "stock": 0,
+   "image": "images/387476.svg"
+  },
+  {
+   "itemid": 105868,
+   "name": "Sturdy Soap Dish",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 45.46,
+   "stock": 111,
+   "image": "images/105868.svg"
+  },
+  {
+   "itemid": 64881,
+   "name": "Soft Bath Mat",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 62.65,
+   "stock": 58,
+   "image": "images/64881.svg"
+  },
+  {
+   "itemid": 3858,
+   "name": "Modern Shower Caddy",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 73.22,
+   "stock": 15,
+   "image": "images/3858.svg"
+  },
+  {
+   "itemid": 107983,
+   "name": "Soft Soap Dish",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 42.41,
+   "stock": 41,
+   "image": "images/107983.svg"
+  },
+  {
+   "itemid": 201478,
+   "name": "Lightweight Towel",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 34.89,
+   "stock": 75,
+   "image": "images/201478.svg"
+  },
+  {
+   "itemid": 217673,
+   "name": "Premium Soap Dish",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 30.41,
+   "stock": 22,
+   "image": "images/217673.svg"
+  },
+  {
+   "itemid": 301843,
+   "name": "Deluxe Towel",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 74.56,
+   "stock": 51,
+   "image": "images/301843.svg"
+  },
+  {
+   "itemid": 350103,
+   "name": "Essential Towel 60",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 5.55,
+   "stock": 21,
+   "image": "images/350103.svg"
+  },
+  {
+   "itemid": 48291,
+   "name": "Simple Shower Caddy",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 78.64,
+   "stock": 76,
+   "image": "images/48291.svg"
+  },
+  {
+   "itemid": 149253,
+   "name": "Bold Soap Dish",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 62.11,
+   "stock": 62,
+   "image": "images/149253.svg"
+  },
+  {
+   "itemid": 243543,
+   "name": "Sturdy Bath Mat",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 63.65,
+   "stock": 115,
+   "image": "images/243543.svg"
+  },
+  {
+   "itemid": 368230,
+   "name": "Compact Towel",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 59.93,
+   "stock": 78,
+   "image": "images/368230.svg"
+  },
+  {
+   "itemid": 157150,
+   "name": "Lightweight Toothbrush Holder",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 77.74,
+   "stock": 78,
+   "image": "images/157150.svg"
+  },
+  {
+   "itemid": 322067,
+   "name": "Everyday Bath Mat",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 60.03,
+   "stock": 76,
+   "image": "images/322067.svg"
+  },
+  {
+   "itemid": 61203,
+   "name": "Essential Towel 14",
+   "category": "Bath",
+   "categorySlug": "bath",
+   "price": 8.07,
+   "stock": 115,
+   "image": "images/61203.svg"
+  },
+  {
+   "itemid": 298009,
+   "name": "Rustic Seed Kit",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 53.82,
+   "stock": 118,
+   "image": "images/298009.svg"
+  },
+  {
+   "itemid": 59834,
+   "name": "Deluxe Pruner",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 88.34,
+   "stock": 27,
+   "image": "images/59834.svg"
+  },
+  {
+   "itemid": 227112,
+   "name": "Lightweight Garden Gloves",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 102.09,
+   "stock": 96,
+   "image": "images/227112.svg"
+  },
+  {
+   "itemid": 13907,
+   "name": "Deluxe Planter",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 44.13,
+   "stock": 0,
+   "image": "images/13907.svg"
+  },
+  {
+   "itemid": 268702,
+   "name": "Modern Planter",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 75.91,
+   "stock": 79,
+   "image": "images/268702.svg"
+  },
+  {
+   "itemid": 239249,
+   "name": "Sturdy Planter",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 82.64,
+   "stock": 103,
+   "image": "images/239249.svg"
+  },
+  {
+   "itemid": 107163,
+   "name": "Modern Planter 90",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 70.3,
+   "stock": 28,
+   "image": "images/107163.svg"
+  },
+  {
+   "itemid": 262258,
+   "name": "Rustic Planter",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 59.04,
+   "stock": 64,
+   "image": "images/262258.svg"
+  },
+  {
+   "itemid": 255960,
+   "name": "Classic Hose",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 99.04,
+   "stock": 48,
+   "image": "images/255960.svg"
+  },
+  {
+   "itemid": 199697,
+   "name": "Deluxe Watering Can",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 94.54,
+   "stock": 93,
+   "image": "images/199697.svg"
+  },
+  {
+   "itemid": 111810,
+   "name": "Soft Seed Kit",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 66.98,
+   "stock": 36,
+   "image": "images/111810.svg"
+  },
+  {
+   "itemid": 63119,
+   "name": "Compact Watering Can",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 98.09,
+   "stock": 81,
+   "image": "images/63119.svg"
+  },
+  {
+   "itemid": 180751,
+   "name": "Compact Hose",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 80.35,
+   "stock": 41,
+   "image": "images/180751.svg"
+  },
+  {
+   "itemid": 372448,
+   "name": "Lightweight Seed Kit",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 36.12,
+   "stock": 64,
+   "image": "images/372448.svg"
+  },
+  {
+   "itemid": 179049,
+   "name": "Compact Planter",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 109.75,
+   "stock": 69,
+   "image": "images/179049.svg"
+  },
+  {
+   "itemid": 160878,
+   "name": "Sturdy Garden Gloves",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 46.2,
+   "stock": 27,
+   "image": "images/160878.svg"
+  },
+  {
+   "itemid": 407530,
+   "name": "Rustic Pruner",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 43.36,
+   "stock": 16,
+   "image": "images/407530.svg"
+  },
+  {
+   "itemid": 324274,
+   "name": "Essential Watering Can",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 6.86,
+   "stock": 115,
+   "image": "images/324274.svg"
+  },
+  {
+   "itemid": 429281,
+   "name": "Premium Seed Kit",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 49.14,
+   "stock": 41,
+   "image": "images/429281.svg"
+  },
+  {
+   "itemid": 423053,
+   "name": "Bright Hose",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 61.79,
+   "stock": 42,
+   "image": "images/423053.svg"
+  },
+  {
+   "itemid": 92456,
+   "name": "Bold Pruner",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 39.16,
+   "stock": 28,
+   "image": "images/92456.svg"
+  },
+  {
+   "itemid": 444269,
+   "name": "Essential Garden Gloves",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 82.94,
+   "stock": 74,
+   "image": "images/444269.svg"
+  },
+  {
+   "itemid": 262281,
+   "name": "Simple Planter",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 30.34,
+   "stock": 36,
+   "image": "images/262281.svg"
+  },
+  {
+   "itemid": 116615,
+   "name": "Everyday Planter",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 96.8,
+   "stock": 8,
+   "image": "images/116615.svg"
+  },
+  {
+   "itemid": 410100,
+   "name": "Lightweight Watering Can",
+   "category": "Garden",
+   "categorySlug": "garden",
+   "price": 87.3,
+   "stock": 95,
+   "image": "images/410100.svg"
+  },
+  {
+   "itemid": 312728,
+   "name": "Bold Plush Toy",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 74.63,
+   "stock": 31,
+   "image": "images/312728.svg"
+  },
+  {
+   "itemid": 23033,
+   "name": "Soft Kite",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 60.34,
+   "stock": 108,
+   "image": "images/23033.svg"
+  },
+  {
+   "itemid": 433216,
+   "name": "Everyday Board Game",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 13.03,
+   "stock": 38,
+   "image": "images/433216.svg"
+  },
+  {
+   "itemid": 56695,
+   "name": "Bright Kite",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 35.88,
+   "stock": 0,
+   "image": "images/56695.svg"
+  },
+  {
+   "itemid": 297346,
+   "name": "Lightweight Toy Car",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 13.11,
+   "stock": 0,
+   "image": "images/297346.svg"
+  },
+  {
+   "itemid": 435345,
+   "name": "Bright Puzzle",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 10.52,
+   "stock": 30,
+   "image": "images/435345.svg"
+  },
+  {
+   "itemid": 251850,
+   "name": "Deluxe Board Game",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 27.57,
+   "stock": 0,
+   "image": "images/251850.svg"
+  },
+  {
+   "itemid": 49549,
+   "name": "Soft Puzzle",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 32.53,
+   "stock": 107,
+   "image": "images/49549.svg"
+  },
+  {
+   "itemid": 46411,
+   "name": "Simple Plush Toy",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 26.84,
+   "stock": 25,
+   "image": "images/46411.svg"
+  },
+  {
+   "itemid": 147304,
+   "name": "Deluxe Plush Toy",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 6.11,
+   "stock": 50,
+   "image": "images/147304.svg"
+  },
+  {
+   "itemid": 294719,
+   "name": "Bold Puzzle",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 41.06,
+   "stock": 1,
+   "image": "images/294719.svg"
+  },
+  {
+   "itemid": 400695,
+   "name": "Classic Building Set",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 35.76,
+   "stock": 56,
+   "image": "images/400695.svg"
+  },
+  {
+   "itemid": 59395,
+   "name": "Soft Board Game",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 28.25,
+   "stock": 31,
+   "image": "images/59395.svg"
+  },
+  {
+   "itemid": 290287,
+   "name": "Bold Plush Toy 85",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 21.75,
+   "stock": 82,
+   "image": "images/290287.svg"
+  },
+  {
+   "itemid": 190410,
+   "name": "Deluxe Toy Car",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 9.35,
+   "stock": 103,
+   "image": "images/190410.svg"
+  },
+  {
+   "itemid": 310447,
+   "name": "Simple Building Set",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 9.27,
+   "stock": 18,
+   "image": "images/310447.svg"
+  },
+  {
+   "itemid": 448227,
+   "name": "Classic Toy Car",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 6.64,
+   "stock": 98,
+   "image": "images/448227.svg"
+  },
+  {
+   "itemid": 210105,
+   "name": "Classic Puzzle",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 48.79,
+   "stock": 14,
+   "image": "images/210105.svg"
+  },
+  {
+   "itemid": 223169,
+   "name": "Compact Board Game",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 46.72,
+   "stock": 59,
+   "image": "images/223169.svg"
+  },
+  {
+   "itemid": 419605,
+   "name": "Classic Building Set 84",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 48.72,
+   "stock": 107,
+   "image": "images/419605.svg"
+  },
+  {
+   "itemid": 450203,
+   "name": "Sturdy Toy Car",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 23.54,
+   "stock": 102,
+   "image": "images/450203.svg"
+  },
+  {
+   "itemid": 25122,
+   "name": "Lightweight Plush Toy",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 47.64,
+   "stock": 10,
+   "image": "images/25122.svg"
+  },
+  {
+   "itemid": 147479,
+   "name": "Modern Kite",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 27.97,
+   "stock": 97,
+   "image": "images/147479.svg"
+  },
+  {
+   "itemid": 359378,
+   "name": "Compact Board Game 30",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 34.57,
+   "stock": 26,
+   "image": "images/359378.svg"
+  },
+  {
+   "itemid": 417981,
+   "name": "Soft Puzzle 85",
+   "category": "Toys",
+   "categorySlug": "toys",
+   "price": 29.91,
+   "stock": 0,
+   "image": "images/417981.svg"
+  },
+  {
+   "itemid": 369447,
+   "name": "Classic Crossbody Bag",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 133.83,
+   "stock": 20,
+   "image": "images/369447.svg"
+  },
+  {
+   "itemid": 43807,
+   "name": "Essential Crossbody Bag",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 65.28,
+   "stock": 18,
+   "image": "images/43807.svg"
+  },
+  {
+   "itemid": 356129,
+   "name": "Premium Duffel",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 36.14,
+   "stock": 15,
+   "image": "images/356129.svg"
+  },
+  {
+   "itemid": 137347,
+   "name": "Classic Duffel",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 97.23,
+   "stock": 32,
+   "image": "images/137347.svg"
+  },
+  {
+   "itemid": 33057,
+   "name": "Classic Pouch",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 178.84,
+   "stock": 2,
+   "image": "images/33057.svg"
+  },
+  {
+   "itemid": 389472,
+   "name": "Modern Tote",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 162.75,
+   "stock": 50,
+   "image": "images/389472.svg"
+  },
+  {
+   "itemid": 292457,
+   "name": "Lightweight Tote",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 57.9,
+   "stock": 0,
+   "image": "images/292457.svg"
+  },
+  {
+   "itemid": 128651,
+   "name": "Premium Wallet",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 61.52,
+   "stock": 71,
+   "image": "images/128651.svg"
+  },
+  {
+   "itemid": 246690,
+   "name": "Bright Pouch",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 15.05,
+   "stock": 19,
+   "image": "images/246690.svg"
+  },
+  {
+   "itemid": 296491,
+   "name": "Deluxe Pouch",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 54.62,
+   "stock": 104,
+   "image": "images/296491.svg"
+  },
+  {
+   "itemid": 11072,
+   "name": "Everyday Laptop Sleeve",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 78.56,
+   "stock": 64,
+   "image": "images/11072.svg"
+  },
+  {
+   "itemid": 186598,
+   "name": "Sturdy Crossbody Bag",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 139.41,
+   "stock": 68,
+   "image": "images/186598.svg"
+  },
+  {
+   "itemid": 228775,
+   "name": "Everyday Wallet",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 98.45,
+   "stock": 0,
+   "image": "images/228775.svg"
+  },
+  {
+   "itemid": 394840,
+   "name": "Classic Crossbody Bag 36",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 80.54,
+   "stock": 62,
+   "image": "images/394840.svg"
+  },
+  {
+   "itemid": 162160,
+   "name": "Sturdy Pouch",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 78.36,
+   "stock": 56,
+   "image": "images/162160.svg"
+  },
+  {
+   "itemid": 461579,
+   "name": "Everyday Wallet 95",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 41.98,
+   "stock": 110,
+   "image": "images/461579.svg"
+  },
+  {
+   "itemid": 251667,
+   "name": "Bold Pouch",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 47.64,
+   "stock": 109,
+   "image": "images/251667.svg"
+  },
+  {
+   "itemid": 19866,
+   "name": "Bold Crossbody Bag",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 159.57,
+   "stock": 50,
+   "image": "images/19866.svg"
+  },
+  {
+   "itemid": 382757,
+   "name": "Lightweight Tote 73",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 134.83,
+   "stock": 114,
+   "image": "images/382757.svg"
+  },
+  {
+   "itemid": 432876,
+   "name": "Lightweight Wallet",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 163.87,
+   "stock": 13,
+   "image": "images/432876.svg"
+  },
+  {
+   "itemid": 180918,
+   "name": "Bold Crossbody Bag 50",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 46.34,
+   "stock": 12,
+   "image": "images/180918.svg"
+  },
+  {
+   "itemid": 335569,
+   "name": "Rustic Tote",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 176.51,
+   "stock": 96,
+   "image": "images/335569.svg"
+  },
+  {
+   "itemid": 357110,
+   "name": "Sturdy Pouch 88",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 78.3,
+   "stock": 42,
+   "image": "images/357110.svg"
+  },
+  {
+   "itemid": 444451,
+   "name": "Premium Laptop Sleeve",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 80.74,
+   "stock": 70,
+   "image": "images/444451.svg"
+  },
+  {
+   "itemid": 455353,
+   "name": "Premium Pouch",
+   "category": "Bags",
+   "categorySlug": "bags",
+   "price": 90.56,
+   "stock": 41,
+   "image": "images/455353.svg"
+  },
+  {
+   "itemid": 48030,
+   "name": "Modern Sheet Set",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 41.88,
+   "stock": 47,
+   "image": "images/48030.svg"
+  },
+  {
+   "itemid": 409749,
+   "name": "Essential Mattress Topper",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 84.59,
+   "stock": 87,
+   "image": "images/409749.svg"
+  },
+  {
+   "itemid": 462485,
+   "name": "Deluxe Duvet",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 169.47,
+   "stock": 12,
+   "image": "images/462485.svg"
+  },
+  {
+   "itemid": 33184,
+   "name": "Essential Duvet",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 56.43,
+   "stock": 57,
+   "image": "images/33184.svg"
+  },
+  {
+   "itemid": 82661,
+   "name": "Lightweight Pillow",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 68.19,
+   "stock": 0,
+   "image": "images/82661.svg"
+  },
+  {
+   "itemid": 169677,
+   "name": "Rustic Pillow",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 211.66,
+   "stock": 58,
+   "image": "images/169677.svg"
+  },
+  {
+   "itemid": 309886,
+   "name": "Simple Sheet Set",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 37.69,
+   "stock": 17,
+   "image": "images/309886.svg"
+  },
+  {
+   "itemid": 338812,
+   "name": "Essential Duvet 76",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 194.73,
+   "stock": 13,
+   "image": "images/338812.svg"
+  },
+  {
+   "itemid": 382481,
+   "name": "Bright Blanket",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 210.36,
+   "stock": 117,
+   "image": "images/382481.svg"
+  },
+  {
+   "itemid": 437077,
+   "name": "Modern Pillow",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 77.42,
+   "stock": 51,
+   "image": "images/437077.svg"
+  },
+  {
+   "itemid": 332639,
+   "name": "Compact Mattress Topper",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 141.44,
+   "stock": 101,
+   "image": "images/332639.svg"
+  },
+  {
+   "itemid": 361255,
+   "name": "Lightweight Pillow 9",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 47.86,
+   "stock": 31,
+   "image": "images/361255.svg"
+  },
+  {
+   "itemid": 63764,
+   "name": "Modern Blanket",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 165.7,
+   "stock": 101,
+   "image": "images/63764.svg"
+  },
+  {
+   "itemid": 89428,
+   "name": "Modern Throw",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 170.8,
+   "stock": 49,
+   "image": "images/89428.svg"
+  },
+  {
+   "itemid": 191203,
+   "name": "Classic Duvet",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 208.02,
+   "stock": 28,
+   "image": "images/191203.svg"
+  },
+  {
+   "itemid": 343288,
+   "name": "Bold Mattress Topper",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 69.23,
+   "stock": 12,
+   "image": "images/343288.svg"
+  },
+  {
+   "itemid": 455714,
+   "name": "Premium Duvet",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 99.78,
+   "stock": 23,
+   "image": "images/455714.svg"
+  },
+  {
+   "itemid": 427667,
+   "name": "Deluxe Throw",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 189.52,
+   "stock": 85,
+   "image": "images/427667.svg"
+  },
+  {
+   "itemid": 299189,
+   "name": "Sturdy Sheet Set",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 123.82,
+   "stock": 40,
+   "image": "images/299189.svg"
+  },
+  {
+   "itemid": 301079,
+   "name": "Deluxe Duvet 17",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 207.7,
+   "stock": 1,
+   "image": "images/301079.svg"
+  },
+  {
+   "itemid": 308546,
+   "name": "Sturdy Duvet",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 115.57,
+   "stock": 62,
+   "image": "images/308546.svg"
+  },
+  {
+   "itemid": 175100,
+   "name": "Modern Blanket 82",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 42.01,
+   "stock": 52,
+   "image": "images/175100.svg"
+  },
+  {
+   "itemid": 199178,
+   "name": "Everyday Throw",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 113.82,
+   "stock": 18,
+   "image": "images/199178.svg"
+  },
+  {
+   "itemid": 123264,
+   "name": "Everyday Sheet Set",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 57.58,
+   "stock": 66,
+   "image": "images/123264.svg"
+  },
+  {
+   "itemid": 412628,
+   "name": "Bold Pillow",
+   "category": "Bedding",
+   "categorySlug": "bedding",
+   "price": 39.39,
+   "stock": 1,
+   "image": "images/412628.svg"
+  },
+  {
+   "itemid": 320130,
+   "name": "Essential Carrier",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 58.48,
+   "stock": 73,
+   "image": "images/320130.svg"
+  },
+  {
+   "itemid": 262982,
+   "name": "Lightweight Chew Toy",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 26.53,
+   "stock": 17,
+   "image": "images/262982.svg"
+  },
+  {
+   "itemid": 395435,
+   "name": "Soft Grooming Brush",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 58.91,
+   "stock": 89,
+   "image": "images/395435.svg"
+  },
+  {
+   "itemid": 286552,
+   "name": "Soft Carrier",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 44.26,
+   "stock": 0,
+   "image": "images/286552.svg"
+  },
+  {
+   "itemid": 33907,
+   "name": "Bright Bowl",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 96.36,
+   "stock": 7,
+   "image": "images/33907.svg"
+  },
+  {
+   "itemid": 441836,
+   "name": "Sturdy Chew Toy",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 29.37,
+   "stock": 95,
+   "image": "images/441836.svg"
+  },
+  {
+   "itemid": 463617,
+   "name": "Lightweight Bowl",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 78.49,
+   "stock": 0,
+   "image": "images/463617.svg"
+  },
+  {
+   "itemid": 240301,
+   "name": "Lightweight Carrier",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 37.3,
+   "stock": 48,
+   "image": "images/240301.svg"
+  },
+  {
+   "itemid": 234857,
+   "name": "Rustic Grooming Brush",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 22.52,
+   "stock": 16,
+   "image": "images/234857.svg"
+  },
+  {
+   "itemid": 257,
+   "name": "Rustic Bowl",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 111.01,
+   "stock": 50,
+   "image": "images/257.svg"
+  },
+  {
+   "itemid": 90325,
+   "name": "Sturdy Grooming Brush",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 80.89,
+   "stock": 55,
+   "image": "images/90325.svg"
+  },
+  {
+   "itemid": 371928,
+   "name": "Compact Bowl",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 114.26,
+   "stock": 67,
+   "image": "images/371928.svg"
+  },
+  {
+   "itemid": 109583,
+   "name": "Everyday Pet Bed",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 102.29,
+   "stock": 0,
+   "image": "images/109583.svg"
+  },
+  {
+   "itemid": 206216,
+   "name": "Simple Carrier",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 107.64,
+   "stock": 54,
+   "image": "images/206216.svg"
+  },
+  {
+   "itemid": 179834,
+   "name": "Deluxe Carrier",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 66.11,
+   "stock": 21,
+   "image": "images/179834.svg"
+  },
+  {
+   "itemid": 436898,
+   "name": "Essential Bowl",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 47.13,
+   "stock": 113,
+   "image": "images/436898.svg"
+  },
+  {
+   "itemid": 140593,
+   "name": "Modern Bowl",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 69.61,
+   "stock": 71,
+   "image": "images/140593.svg"
+  },
+  {
+   "itemid": 231400,
+   "name": "Lightweight Grooming Brush",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 53.22,
+   "stock": 108,
+   "image": "images/231400.svg"
+  },
+  {
+   "itemid": 264217,
+   "name": "Modern Bowl 69",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 55.61,
+   "stock": 49,
+   "image": "images/264217.svg"
+  },
+  {
+   "itemid": 5339,
+   "name": "Soft Pet Bed",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 81.76,
+   "stock": 88,
+   "image": "images/5339.svg"
+  },
+  {
+   "itemid": 286070,
+   "name": "Simple Leash",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 42.55,
+   "stock": 3,
+   "image": "images/286070.svg"
+  },
+  {
+   "itemid": 289922,
+   "name": "Everyday Grooming Brush",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 103.97,
+   "stock": 109,
+   "image": "images/289922.svg"
+  },
+  {
+   "itemid": 384157,
+   "name": "Simple Leash 14",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 36.64,
+   "stock": 34,
+   "image": "images/384157.svg"
+  },
+  {
+   "itemid": 4841,
+   "name": "Deluxe Leash",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 109.69,
+   "stock": 81,
+   "image": "images/4841.svg"
+  },
+  {
+   "itemid": 62711,
+   "name": "Bright Chew Toy",
+   "category": "Pet",
+   "categorySlug": "pet",
+   "price": 85.66,
+   "stock": 70,
+   "image": "images/62711.svg"
+  }
+ ],
+ "shoppers": [
+  {
+   "visitorid": 939872,
+   "displayName": "Demo shopper A"
+  },
+  {
+   "visitorid": 1242372,
+   "displayName": "Demo shopper B"
+  },
+  {
+   "visitorid": 481313,
+   "displayName": "Demo shopper C"
+  },
+  {
+   "visitorid": 255505,
+   "displayName": "Demo shopper D"
+  },
+  {
+   "visitorid": 315911,
+   "displayName": "Demo shopper E"
+  },
+  {
+   "visitorid": 339985,
+   "displayName": "Demo shopper F"
+  },
+  {
+   "visitorid": 787194,
+   "displayName": "Demo shopper G"
+  },
+  {
+   "visitorid": 908865,
+   "displayName": "Demo shopper H"
+  }
+ ]
+}

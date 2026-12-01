@@ -20,6 +20,9 @@ __pycache__/
 # Node
 frontend/node_modules/
 frontend/dist/
+store/node_modules/
+store/dist/
+store/.vite/
 
 # Logs
 *.log
