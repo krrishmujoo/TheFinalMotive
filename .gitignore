@@ -24,6 +24,9 @@ frontend/dist/
 # Logs
 *.log
 
+# Events received through POST /events (S2-04)
+var/
+
 # Raw datasets
 data/*.csv
 data/*.zip
