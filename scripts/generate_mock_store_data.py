@@ -111,8 +111,12 @@ def build_catalog(rng, artifacts):
             continue
         sims = (row @ matrix.T).toarray().ravel()
         sims[index] = -1
-        top = np.argpartition(sims, -200)[-200:]
-        top = top[np.argsort(sims[top])[::-1]]
+        # Highest similarity first; equal similarities in item ID order, so
+        # every machine picks the same items (argsort/argpartition don't fix
+        # the order of ties).
+        positive = np.flatnonzero(sims > 0)
+        rounded = np.round(sims[positive], 12)
+        top = positive[np.lexsort((item_ids[positive], -rounded))][:200]
         members = [anchor]
         for j in top:
             candidate = int(item_ids[j])
