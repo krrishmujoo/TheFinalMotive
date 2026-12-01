@@ -10,6 +10,7 @@ from src.llm.anthropic_provider import AnthropicProvider
 from src.explanations import GroundedExplanationGenerator
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.events import router as events_router
 from api.funnel import router as funnel_router
 
 # ============================================================
@@ -38,9 +39,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Analytics routes go before the frontend fallback route.
-app.include_router(funnel_router)
-
 # ============================================================
 # Frontend build location (React/Vite output)
 # ============================================================
@@ -53,11 +51,12 @@ FRONTEND_INDEX = FRONTEND_DIST / "index.html"
 # fall through to the single-page-app fallback.
 API_PATH_PREFIXES = {
     "recommend",
+    "events",
+    "analytics",
     "health",
     "docs",
     "redoc",
     "openapi.json",
-    "analytics",
 }
 
 INDEX_HEADERS = {"Cache-Control": "no-cache"}
@@ -182,6 +181,10 @@ def root():
             "Not built. Run `npm run build` "
             "inside frontend/ to serve the UI here."
     }
+
+
+app.include_router(events_router)
+app.include_router(funnel_router)
 
 
 @app.get("/health")
