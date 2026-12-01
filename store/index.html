@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hearth &amp; Field</title>
+
+    <!-- Motive: holds track() calls until the snippet loads and takes them over. -->
+    <script>
+      window.Motive = window.Motive || {
+        queue: [],
+        track: function (event, itemid) {
+          this.queue.push([event, itemid]);
+        },
+      };
+    </script>
+    <!-- Motive snippet: the store's only link to Motive (docs/SNIPPET_CONTRACT.md). -->
+    <script src="%MOTIVE_HOST%/snippet.js" data-motive-store="%MOTIVE_STORE_KEY%" async></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
