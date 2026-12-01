@@ -10,17 +10,14 @@ from src.routing import UserRouter
 from src.candidates import CandidateGenerator
 from src.features import FeatureBuilder
 from src.covisitation import CovisitationRecommender
+from src.config import get_config
+from scripts.build_reranker_covisitation import load_events
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# Paths, split dates and weights come from src/config.py (S2-01).
+config = get_config()
 
-DATA_DIR = PROJECT_ROOT / "data"
-
-COVISITATION_PATH = (
-    PROJECT_ROOT
-    / "artifacts"
-    / "reranker_covisitation.pkl"
-)
+COVISITATION_PATH = config.covisitation_path
 
 with open(
     COVISITATION_PATH,
@@ -32,24 +29,11 @@ covisitation_model = CovisitationRecommender(
     neighbor_map=covisitation_neighbor_map
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = PROJECT_ROOT / "data"
-
-
 # --------------------------------------------------
 # Load behavioral data
 # --------------------------------------------------
 
-events = pd.read_csv(
-    DATA_DIR / "events.csv"
-)
-
-events = events.drop_duplicates().copy()
-
-events["datetime"] = pd.to_datetime(
-    events["timestamp"],
-    unit="ms"
-)
+events = load_events(config)
 
 
 # --------------------------------------------------
@@ -57,12 +41,12 @@ events["datetime"] = pd.to_datetime(
 # --------------------------------------------------
 
 history_data = events[
-    events["datetime"] < "2015-08-01"
+    events["datetime"] < config.reranker_history_end
 ].copy()
 
 label_data = events[
-    (events["datetime"] >= "2015-08-01")
-    & (events["datetime"] < "2015-09-01")
+    (events["datetime"] >= config.reranker_history_end)
+    & (events["datetime"] < config.reranker_label_end)
 ].copy()
 
 
@@ -80,11 +64,7 @@ print(
     label_data["visitorid"].nunique()
 )
 
-interaction_weights = {
-    "view": 1,
-    "addtocart": 3,
-    "transaction": 5
-}
+interaction_weights = config.interaction_weights
 
 
 history_cf = history_data[
@@ -230,12 +210,12 @@ established_users = eligible_users_df[
 ]
 
 low_sample = low_history_users.sample(
-    n=min(1000, len(low_history_users)),
+    n=min(config.reranker_users_per_segment, len(low_history_users)),
     random_state=42
 )
 
 established_sample = established_users.sample(
-    n=min(1000, len(established_users)),
+    n=min(config.reranker_users_per_segment, len(established_users)),
     random_state=42
 )
 
@@ -261,7 +241,7 @@ print(
 # Build reranker candidate-generation environment
 # --------------------------------------------------
 
-artifacts = load_artifacts()
+artifacts = load_artifacts(config.artifact_dir)
 
 content_model = ContentRecommender(
     normalized_item_matrix=artifacts[
@@ -486,11 +466,7 @@ print(
     )
 )
 
-OUTPUT_PATH = (
-    PROJECT_ROOT
-    / "artifacts"
-    / "reranker_training_data.pkl"
-)
+OUTPUT_PATH = config.training_data_path
 
 reranker_training_df.to_pickle(
     OUTPUT_PATH

@@ -12,21 +12,15 @@ from sklearn.preprocessing import StandardScaler
 
 from sklearn.ensemble import HistGradientBoostingClassifier
 
+from src.config import get_config
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# Paths come from src/config.py (S2-01).
+config = get_config()
 
-DATA_PATH = (
-    PROJECT_ROOT
-    / "artifacts"
-    / "reranker_training_data.pkl"
-)
+DATA_PATH = config.training_data_path
 
-MODEL_PATH = (
-    PROJECT_ROOT
-    / "artifacts"
-    / "reranker_logistic.pkl"
-)
+MODEL_PATH = config.logistic_model_path
 
 
 # --------------------------------------------------
@@ -583,11 +577,7 @@ print(
     "\nSaved reranker model to:",
     MODEL_PATH
 )
-TREE_MODEL_PATH = (
-    PROJECT_ROOT
-    / "artifacts"
-    / "reranker_tree.pkl"
-)
+TREE_MODEL_PATH = config.tree_model_path
 
 tree_model_artifact = {
     "model": tree_model,
@@ -607,3 +597,51 @@ print(
     "\nSaved tree reranker model to:",
     TREE_MODEL_PATH
 )
+
+
+# --------------------------------------------------
+# Compare with another trained tree reranker (S2-01)
+# --------------------------------------------------
+
+if (
+    config.compare_model_path is not None
+    and Path(config.compare_model_path).resolve()
+    != Path(TREE_MODEL_PATH).resolve()
+):
+    import json
+
+    with open(config.compare_model_path, "rb") as f:
+        compare_artifact = pickle.load(f)
+
+    validation_df["compare_tree_score"] = (
+        compare_artifact["model"].predict_proba(
+            validation_df[compare_artifact["feature_columns"]]
+        )[:, 1]
+    )
+
+    comparison = {
+        "store": config.name,
+        "validation_users": int(validation_df["visitorid"].nunique()),
+        "baseline": baseline_metrics,
+        "retrained_tree": tree_metrics,
+        "compared_tree": evaluate_ranking(
+            validation_df,
+            score_column="compare_tree_score",
+            k=10
+        ),
+        "compared_tree_path": str(config.compare_model_path),
+    }
+
+    print("\n--- RETRAINED vs COMPARED TREE (same validation users) ---")
+    for metric in comparison["retrained_tree"]:
+        print(
+            metric,
+            round(float(comparison["retrained_tree"][metric]), 6),
+            round(float(comparison["compared_tree"][metric]), 6),
+        )
+
+    comparison_path = config.artifact_dir / "reranker_comparison.json"
+    with open(comparison_path, "w") as f:
+        json.dump(comparison, f, indent=2, default=float)
+
+    print("\nSaved comparison to:", comparison_path)
