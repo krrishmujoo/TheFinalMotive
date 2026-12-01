@@ -146,3 +146,106 @@ def funnel_records(funnel: pd.DataFrame) -> list[dict]:
                 record[column] = int(value)
         records.append(record)
     return records
+
+
+# ------------------------------------------------------------------
+# Week-over-week change
+# ------------------------------------------------------------------
+
+DAY_MS = 24 * 60 * 60 * 1000
+WEEK_MS = 7 * DAY_MS
+
+# Metric name -> event counted.
+METRIC_EVENTS = {count: event for event, count in EVENT_COUNTS.items()}
+
+TREND_COLUMNS = ["itemid", "current", "previous", "change", "pct_change", "trend"]
+
+
+def default_as_of(events: pd.DataFrame) -> Optional[int]:
+    """UTC midnight at the end of the latest event's day, in milliseconds."""
+    _check_columns(events)
+    if events.empty:
+        return None
+    latest = int(events["timestamp"].max())
+    return (latest // DAY_MS + 1) * DAY_MS
+
+
+def _trend(current: int, previous: int, pct: float, min_events: int, threshold: float) -> str:
+    if previous == 0:
+        return "new" if current >= min_events else "steady"
+    if max(current, previous) < min_events:
+        return "steady"
+    if pct >= threshold:
+        return "rising"
+    if pct <= -threshold:
+        return "falling"
+    return "steady"
+
+
+def weekly_change(
+    events: pd.DataFrame,
+    as_of=None,
+    metric: str = "views",
+    min_events: int = 5,
+    threshold: float = 0.2,
+) -> pd.DataFrame:
+    """Compare each product's metric in the last 7 days with the 7 days before.
+
+    The current week is [as_of - 7 days, as_of) and the previous week is
+    [as_of - 14 days, as_of - 7 days). Products are labelled rising,
+    falling, new or steady.
+    """
+    if metric not in METRIC_EVENTS:
+        raise ValueError(f"metric must be one of {', '.join(METRIC_EVENTS)}")
+    if min_events < 1:
+        raise ValueError("min_events must be at least 1.")
+    if threshold <= 0:
+        raise ValueError("threshold must be greater than 0.")
+
+    _check_columns(events)
+
+    end_ms = to_epoch_ms(as_of) if as_of is not None else default_as_of(events)
+    if end_ms is None:
+        return pd.DataFrame({column: [] for column in TREND_COLUMNS})
+
+    mid_ms = end_ms - WEEK_MS
+    start_ms = end_ms - 2 * WEEK_MS
+
+    window = events[
+        (events["timestamp"] >= start_ms)
+        & (events["timestamp"] < end_ms)
+        & events["event"].isin(EVENT_COUNTS)
+    ]
+    itemids = sorted(int(i) for i in window["itemid"].unique())
+
+    counted = window[window["event"] == METRIC_EVENTS[metric]]
+    in_current = counted["timestamp"] >= mid_ms
+    current = counted[in_current].groupby("itemid").size()
+    previous = counted[~in_current].groupby("itemid").size()
+
+    result = pd.DataFrame({"itemid": pd.Series(itemids, dtype="int64")})
+    result["current"] = result["itemid"].map(current).fillna(0).astype("int64")
+    result["previous"] = result["itemid"].map(previous).fillna(0).astype("int64")
+    result["change"] = result["current"] - result["previous"]
+    result["pct_change"] = _rate(result["change"], result["previous"])
+    result["trend"] = [
+        _trend(c, p, pct, min_events, threshold)
+        for c, p, pct in zip(result["current"], result["previous"], result["pct_change"])
+    ]
+
+    return result[TREND_COLUMNS]
+
+
+def trend_records(trends: pd.DataFrame) -> list[dict]:
+    """Trend rows as JSON-safe dicts: plain ints and floats, NaN as None."""
+    return [
+        {
+            "itemid": int(row.itemid),
+            "current": int(row.current),
+            "previous": int(row.previous),
+            "change": int(row.change),
+            "pct_change": None if pd.isna(row.pct_change) else float(row.pct_change),
+            "trend": row.trend,
+        }
+        for row in trends.itertuples(index=False)
+    ]
