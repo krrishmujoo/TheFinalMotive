@@ -10,6 +10,8 @@ from src.llm.anthropic_provider import AnthropicProvider
 from src.explanations import GroundedExplanationGenerator
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.analytics import router as analytics_router
+
 # ============================================================
 # FastAPI application
 # ============================================================
@@ -36,6 +38,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Store-owner analytics (S2-03). Registered before the frontend
+# catch-all route so it is matched first.
+app.include_router(analytics_router)
+
 # ============================================================
 # Frontend build location (React/Vite output)
 # ============================================================
@@ -52,6 +58,7 @@ API_PATH_PREFIXES = {
     "docs",
     "redoc",
     "openapi.json",
+    "analytics",
 }
 
 INDEX_HEADERS = {"Cache-Control": "no-cache"}
