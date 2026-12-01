@@ -257,3 +257,16 @@ def test_3_ties_are_broken_by_item_id():
     from scripts.build_artifacts import build_weighted_popularity
 
     assert build_weighted_popularity(train, {"view": 1}).index.tolist() == [5, 3, 9]
+
+
+def test_3_items_with_equal_timestamps_keep_file_order():
+    from scripts.build_artifacts import build_content
+
+    # Many rows share one timestamp, as in the mock catalog. Their order must
+    # come from the file, not from the CPU's sort routine.
+    items = [907, 3, 512, 88, 41, 700, 15, 260]
+    props = pd.DataFrame(
+        [(T0, i, "features", "shared") for i in items],
+        columns=["timestamp", "itemid", "property", "value"],
+    )
+    assert build_content(props, min_feature_items=2).item_ids.tolist() == items

@@ -55,10 +55,12 @@ def load_item_properties(config: PipelineConfig) -> pd.DataFrame:
 
 
 def build_content(item_props_full: pd.DataFrame, min_feature_items: int) -> ContentModel:
-    # Latest value of each property per item.
+    # Latest value of each property per item. A stable sort keeps rows with
+    # the same timestamp in file order, so item and feature order (and so the
+    # matrix rows) are the same on every machine.
     item_props_latest = (
         item_props_full
-        .sort_values("timestamp")
+        .sort_values("timestamp", kind="stable")
         .drop_duplicates(subset=["itemid", "property"], keep="last")
     )
 
@@ -193,7 +195,7 @@ def cache_source_items(test_data, user_history_count, user_item_strength,
             items.update(by_user.get_group(user_id)["itemid"].astype(int))
     for user_id in samples["established"]:
         if user_id in by_user.groups:
-            top = by_user.get_group(user_id).sort_values("weight", ascending=False).head(20)
+            top = by_user.get_group(user_id).sort_values("weight", ascending=False, kind="stable").head(20)
             items.update(top["itemid"].astype(int))
 
     return [i for i in items if i in content.item_to_index]

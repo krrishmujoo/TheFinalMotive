@@ -5,24 +5,24 @@
     "precision@10": 0.14969325153374233,
     "recall@10": 0.4163439832151488,
     "hit_rate@10": 0.7423312883435583,
-    "mrr": 0.42432807478819745,
-    "ndcg@10": 0.330791188220743,
+    "mrr": 0.42410653422923356,
+    "ndcg@10": 0.3308058432464891,
     "evaluated_users": 163
   },
   "retrained_tree": {
-    "precision@10": 0.17177914110429449,
-    "recall@10": 0.48058587629139776,
+    "precision@10": 0.16625766871165645,
+    "recall@10": 0.4625972698058587,
     "hit_rate@10": 0.7975460122699386,
-    "mrr": 0.45897847891712923,
-    "ndcg@10": 0.36963543051833575,
+    "mrr": 0.4464991722660434,
+    "ndcg@10": 0.3554324954565532,
     "evaluated_users": 163
   },
   "compared_tree": {
-    "precision@10": 0.10613496932515337,
-    "recall@10": 0.2614915588841969,
-    "hit_rate@10": 0.6073619631901841,
-    "mrr": 0.259630928035836,
-    "ndcg@10": 0.18950166730546042,
+    "precision@10": 0.1079754601226994,
+    "recall@10": 0.26635571313485423,
+    "hit_rate@10": 0.6196319018404908,
+    "mrr": 0.2649211218229623,
+    "ndcg@10": 0.19279326461850765,
     "evaluated_users": 163
   },
   "compared_tree_path": "/Users/krrishmujoo/Library/Application Support/Claude/scratch-workspaces/96860314-8e6d-44b7-b785-ec009b4b1c70/e0cd133e-72a7-4aec-8815-774663dc7ccb/scratch-2026-12-01-380ad9/team/artifacts/reranker_tree.pkl"
