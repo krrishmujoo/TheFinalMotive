@@ -141,12 +141,14 @@ def build_user_history_count(user_item_strength) -> dict:
 
 
 def build_weighted_popularity(train_data, interaction_weights) -> pd.Series:
+    # groupby sorts by item ID; a stable sort keeps equal scores in item-ID
+    # order, so the result is the same on every machine.
     return (
         train_data
         .assign(event_weight=train_data["event"].map(interaction_weights))
         .groupby("itemid")["event_weight"]
         .sum()
-        .sort_values(ascending=False)
+        .sort_values(ascending=False, kind="stable")
     )
 
 
@@ -197,6 +199,19 @@ def cache_source_items(test_data, user_history_count, user_item_strength,
     return [i for i in items if i in content.item_to_index]
 
 
+def top_k_indices(scores: np.ndarray, item_ids: np.ndarray, k: int) -> np.ndarray:
+    """Indices of the k highest scores, highest first; ties go to the lower item ID.
+
+    argpartition and argsort leave the order of equal scores to the CPU's sort
+    routine, so ties are broken explicitly to give the same neighbours on every
+    machine.
+    """
+    kth = np.partition(scores, -k)[-k]
+    candidates = np.flatnonzero(scores >= kth)
+    order = np.lexsort((item_ids[candidates], -np.round(scores[candidates], 6)))
+    return candidates[order[:k]]
+
+
 def build_content_neighbors(item_ids, content: ContentModel, k: int,
                             batch_size: int = 16) -> dict:
     """{(itemid, k): DataFrame[itemid, similarity]}, most similar first."""
@@ -213,8 +228,7 @@ def build_content_neighbors(item_ids, content: ContentModel, k: int,
         for row, (item_id, target_index) in enumerate(zip(batch_items, batch_indices)):
             scores = similarities[row]
             scores[target_index] = -1
-            top = np.argpartition(scores, -k)[-k:]
-            top = top[np.argsort(scores[top])[::-1]]
+            top = top_k_indices(scores, content.item_ids, k)
             cache[(item_id, k)] = pd.DataFrame({
                 "itemid": content.item_ids[top],
                 "similarity": scores[top],

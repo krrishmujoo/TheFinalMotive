@@ -179,6 +179,8 @@ def test_3_mock_artifacts_rebuild_exactly_from_mock_data():
     assert rebuilt["user_history_count"] == committed["user_history_count"]
     pd.testing.assert_frame_equal(rebuilt["user_item_strength"], committed["user_item_strength"])
     assert rebuilt["content_neighbors"].keys() == committed["content_neighbors"].keys()
+    for key, neighbours in committed["content_neighbors"].items():
+        pd.testing.assert_frame_equal(rebuilt["content_neighbors"][key], neighbours)
     with open(config.covisitation_path, "rb") as f:
         assert rebuilt["reranker_covisitation"] == pickle.load(f)
 
@@ -242,3 +244,16 @@ def test_5_known_store_covisitation(known):
     assert covisitation[1] == [(2, 1.0)]
     assert covisitation[2] == [(1, 1.0)]
     assert 5 not in covisitation.get(1, [])  # different sessions
+
+
+def test_3_ties_are_broken_by_item_id():
+    from scripts.build_artifacts import top_k_indices
+
+    scores = np.array([0.5, 0.9, 0.5, 0.5, 0.1])
+    item_ids = np.array([40, 10, 30, 20, 50])
+    assert top_k_indices(scores, item_ids, 3).tolist() == [1, 3, 2]  # 0.9, then items 20, 30
+
+    train = pd.DataFrame({"itemid": [9, 3, 5, 5], "event": ["view", "view", "view", "view"]})
+    from scripts.build_artifacts import build_weighted_popularity
+
+    assert build_weighted_popularity(train, {"view": 1}).index.tolist() == [5, 3, 9]
