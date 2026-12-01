@@ -11,6 +11,7 @@ from src.explanations import GroundedExplanationGenerator
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.analytics import router as analytics_router
+from api.events import router as events_router
 
 # ============================================================
 # FastAPI application
@@ -42,6 +43,9 @@ app.add_middleware(
 # catch-all route so it is matched first.
 app.include_router(analytics_router)
 
+# Events from a store's site (S2-04).
+app.include_router(events_router)
+
 # ============================================================
 # Frontend build location (React/Vite output)
 # ============================================================
@@ -59,6 +63,7 @@ API_PATH_PREFIXES = {
     "redoc",
     "openapi.json",
     "analytics",
+    "events",
 }
 
 INDEX_HEADERS = {"Cache-Control": "no-cache"}

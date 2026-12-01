@@ -14,21 +14,28 @@ from typing import Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from src.analytics.funnel import SORTABLE, funnel_records, product_funnel, rank_products
+from src.event_store import with_received
 from src.store_data import STORE_DIRS, StoreData, load_store
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
 
 @lru_cache(maxsize=None)
-def _load(store: str) -> StoreData:
+def base_store_data(store: str) -> StoreData:
+    """The store's own data files, validated once."""
     return load_store(store)
 
 
 def store_data(store: str) -> StoreData:
-    """The store's validated data. Tests replace this through dependency_overrides."""
+    """The store's data plus events received through POST /events (S2-04).
+
+    Tests replace this through dependency_overrides.
+    """
     if store not in STORE_DIRS:
         raise HTTPException(status_code=404, detail=f"Unknown store: {store}")
-    return _load(store)
+    from api.events import event_store
+
+    return with_received(base_store_data(store), event_store(store).received())
 
 
 def _funnel(data: StoreData, start, end):
