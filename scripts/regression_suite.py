@@ -6,6 +6,7 @@ import pandas as pd
 from src.recommender import Recommender
 from src.intent import UserIntent
 from src.explanations import GroundedExplanationGenerator
+from scripts.regression_store import run_store_checks
 
 
 # ==========================================================
@@ -1175,6 +1176,12 @@ def main():
 
     test_determinism(
         recommender,
+        results,
+    )
+
+    # Sprint 4 (Release-demo): snippet, events, analytics, dashboard API.
+    run_store_checks(
+        add_check,
         results,
     )
 

@@ -53,6 +53,12 @@ services:
     runtime: static
     buildCommand: cd dashboard && npm ci && npm run build
     staticPublishPath: dashboard/dist
+    # Send every path to the app, so a refreshed or shared dashboard link
+    # (for example a product page) loads instead of returning 404.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
     envVars:
       # URL: where motive-api runs.
       - key: VITE_MOTIVE_API
