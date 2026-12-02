@@ -234,3 +234,68 @@ def test_5_unmatched_ids_are_reported():
         "items": [2],
         "visitors": [7],
     }
+
+
+# Category tree (Retailrocket category_tree.csv format) ------------------
+
+def _properties(*categoryids):
+    return pd.DataFrame(
+        [(T0, i, "categoryid", str(c)) for i, c in enumerate(categoryids)],
+        columns=["timestamp", "itemid", "property", "value"],
+    )
+
+
+def test_category_tree_is_in_the_retailrocket_format():
+    from src.store_data import CATEGORY_TREE_COLUMNS, read_category_tree
+
+    path = MOCK_DIR / "category_tree.csv"
+    assert path.read_text().splitlines()[0] == ",".join(CATEGORY_TREE_COLUMNS)
+    tree = read_category_tree(path)
+    roots = tree[tree["parentid"].isna()]
+    leaves = tree[tree["parentid"].notna()]
+    assert len(roots) == 4 and len(leaves) == 12
+    # Roots are written with an empty parentid, as in Retailrocket.
+    assert all(line.endswith(",") for line in path.read_text().splitlines()
+               if line.split(",")[0] in {str(c) for c in roots["categoryid"]})
+
+
+def test_every_mock_product_category_is_a_leaf_of_the_tree(mock):
+    from src.store_data import check_category_tree, read_category_tree
+
+    tree = read_category_tree(MOCK_DIR / "category_tree.csv")
+    properties = pd.read_csv(MOCK_DIR / "item_properties.csv")
+    assert check_category_tree(tree, properties) == []
+
+    leaves = set(tree.loc[tree["parentid"].notna(), "categoryid"].astype(int))
+    used = properties.loc[properties["property"] == "categoryid"]
+    assert set(used["value"].astype(int)) == leaves
+    # Each product's categoryid is the one its catalog category maps to.
+    category_of = dict(zip(mock.products["itemid"], mock.products["category"]))
+    ids_by_name = {}
+    for itemid, value in zip(used["itemid"], used["value"]):
+        ids_by_name.setdefault(category_of[itemid], set()).add(int(value))
+    assert all(len(ids) == 1 for ids in ids_by_name.values())
+    assert len(ids_by_name) == 12
+
+
+@pytest.mark.parametrize("rows, problem", [
+    ([(1, None), (1, None)], "more than once"),
+    ([(1, 9)], "parents not in the tree"),
+    ([(1, 2), (2, 1)], "cycle"),
+    ([(2, None)], "product categories not in the tree"),
+])
+def test_category_tree_problems_are_reported(rows, problem):
+    from src.store_data import check_category_tree
+
+    tree = pd.DataFrame(rows, columns=["categoryid", "parentid"]).astype("Int64")
+    problems = check_category_tree(tree, _properties(1))
+    assert any(problem in p for p in problems), problems
+
+
+def test_category_tree_with_wrong_columns_is_refused(tmp_path):
+    from src.store_data import read_category_tree
+
+    path = tmp_path / "category_tree.csv"
+    path.write_text("id,parent\n1,\n")
+    with pytest.raises(ValueError, match="columns must be"):
+        read_category_tree(path)

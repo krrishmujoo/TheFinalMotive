@@ -10,6 +10,10 @@ Writes data/mock/:
 - item_properties.csv catalog properties in the Retailrocket format
                       (timestamp, itemid, property, value), which the
                       pipeline rebuild reads
+- category_tree.csv   the category hierarchy in the Retailrocket format
+                      (categoryid, parentid; empty parentid for a root).
+                      Products reference the leaf categories through
+                      their categoryid property.
 - shoppers.csv        logged-in shopper accounts for the mock store
 - personalities.csv   the behaviour each product was generated with
                       (ground truth for checking analytics and suggestions;
@@ -32,7 +36,12 @@ import numpy as np
 import pandas as pd
 
 from src.artifacts import load_artifacts
-from src.store_data import load_store_data, unmatched_ids
+from src.store_data import (
+    check_category_tree,
+    load_store_data,
+    read_category_tree,
+    unmatched_ids,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = PROJECT_ROOT / "data" / "mock"
@@ -162,16 +171,51 @@ def assign_personalities(rng, products):
     return frame
 
 
+# Parent groups for the category tree, in order; they take the IDs after the
+# leaf categories. Every category in CATEGORIES belongs to exactly one.
+CATEGORY_GROUPS = [
+    ("Home", ["Bath", "Bedding", "Home Decor", "Kitchen"]),
+    ("Outdoors and sport", ["Fitness", "Garden", "Outdoor"]),
+    ("Everyday carry and work", ["Bags", "Electronics", "Office"]),
+    ("Family and pets", ["Pet", "Toys"]),
+]
+
+
+def category_codes(categories) -> dict:
+    """Leaf category name -> categoryid: 1, 2, ... in name order."""
+    return {c: i + 1 for i, c in enumerate(sorted(set(categories)))}
+
+
+def category_tree(products) -> pd.DataFrame:
+    """The category hierarchy as Retailrocket's category_tree.csv.
+
+    Leaf categories (the ones products use) keep their categoryid and point
+    to a parent group; parent groups are roots with an empty parentid.
+    """
+    leaves = category_codes(products["category"])
+    grouped = [c for _, members in CATEGORY_GROUPS for c in members]
+    if sorted(grouped) != sorted(leaves):
+        raise ValueError("CATEGORY_GROUPS must cover every category exactly once")
+    rows = []
+    for offset, (_, members) in enumerate(CATEGORY_GROUPS):
+        parent = len(leaves) + offset + 1
+        rows += [(leaves[c], parent) for c in members]
+        rows.append((parent, None))
+    tree = pd.DataFrame(rows, columns=["categoryid", "parentid"])
+    tree["parentid"] = tree["parentid"].astype("Int64")
+    return tree.sort_values("categoryid", kind="stable").reset_index(drop=True)
+
+
 def item_properties(products, artifacts):
     matrix = artifacts["normalized_item_matrix"].tocsr()
     item_to_index = artifacts["item_to_index"]
-    category_codes = {c: str(i + 1) for i, c in enumerate(sorted(products["category"].unique()))}
+    codes = {c: str(i) for c, i in category_codes(products["category"]).items()}
     timestamp = ms(START)
     rows = []
     for product in products.itertuples():
         columns = matrix[item_to_index[product.itemid]].indices
         rows += [
-            (timestamp, product.itemid, "categoryid", category_codes[product.category]),
+            (timestamp, product.itemid, "categoryid", codes[product.category]),
             (timestamp, product.itemid, "available", "1" if product.stock > 0 else "0"),
             (timestamp, product.itemid, "features", " ".join(f"t{c}" for c in sorted(columns))),
         ]
@@ -281,10 +325,17 @@ def generate(output_dir: Path = OUTPUT_DIR, seed: int = SEED) -> None:
     item_properties(products, artifacts).to_csv(output_dir / "item_properties.csv", index=False)
     shoppers.to_csv(output_dir / "shoppers.csv", index=False)
     personalities.to_csv(output_dir / "personalities.csv", index=False)
+    category_tree(products).to_csv(output_dir / "category_tree.csv", index=False)
 
     data = load_store_data(output_dir)
     if data.rejected:
         raise SystemExit(f"generated data has rejected rows: {data.rejected[:5]}")
+    problems = check_category_tree(
+        read_category_tree(output_dir / "category_tree.csv"),
+        pd.read_csv(output_dir / "item_properties.csv"),
+    )
+    if problems:
+        raise SystemExit(f"category tree problems: {problems}")
     unmatched = unmatched_ids(data, artifacts["item_to_index"], artifacts["user_history_count"])
     if unmatched["items"] or unmatched["visitors"]:
         raise SystemExit(f"IDs the pipeline doesn't train on: {unmatched}")

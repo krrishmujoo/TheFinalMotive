@@ -319,6 +319,66 @@ def load_store(store: str) -> StoreData:
 
 
 # ------------------------------------------------------------------
+# Category tree (Retailrocket category_tree.csv format)
+# ------------------------------------------------------------------
+
+CATEGORY_TREE_COLUMNS = ("categoryid", "parentid")
+CATEGORY_TREE_FILE = "category_tree.csv"
+
+
+def read_category_tree(path: Path) -> pd.DataFrame:
+    """categoryid, parentid as nullable integers; an empty parentid is a root."""
+    raw = pd.read_csv(path)
+    if tuple(raw.columns) != CATEGORY_TREE_COLUMNS:
+        raise ValueError(
+            f"{path}: columns must be {list(CATEGORY_TREE_COLUMNS)}, got {list(raw.columns)}"
+        )
+    return raw.astype({"categoryid": "Int64", "parentid": "Int64"})
+
+
+def check_category_tree(tree: pd.DataFrame, item_properties: pd.DataFrame) -> list[str]:
+    """Problems with a category tree (an empty list when it is sound).
+
+    Every category appears once with a non-negative ID, every parent is a
+    category in the tree, there are no cycles, and every categoryid that
+    item_properties gives a product is in the tree.
+    """
+    problems = []
+    if tree["categoryid"].isna().any():
+        problems.append("a row has no categoryid")
+        return problems
+    ids = [int(c) for c in tree["categoryid"]]
+    if (tree["categoryid"] < 0).any():
+        problems.append("negative categoryid")
+    duplicated = sorted({c for c in ids if ids.count(c) > 1})
+    if duplicated:
+        problems.append(f"categories listed more than once: {duplicated}")
+
+    parent_of = {
+        int(c): (None if pd.isna(p) else int(p))
+        for c, p in zip(tree["categoryid"], tree["parentid"])
+    }
+    unknown = sorted({p for p in parent_of.values() if p is not None and p not in parent_of})
+    if unknown:
+        problems.append(f"parents not in the tree: {unknown}")
+
+    for start in parent_of:
+        seen, node = set(), start
+        while node is not None and node in parent_of:
+            if node in seen:
+                problems.append(f"cycle through category {start}")
+                break
+            seen.add(node)
+            node = parent_of[node]
+
+    used = item_properties.loc[item_properties["property"] == "categoryid", "value"]
+    missing = sorted({int(v) for v in used} - set(parent_of))
+    if missing:
+        problems.append(f"product categories not in the tree: {missing}")
+    return problems
+
+
+# ------------------------------------------------------------------
 # Matching IDs
 # ------------------------------------------------------------------
 
