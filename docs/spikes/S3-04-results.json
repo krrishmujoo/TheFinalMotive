@@ -1,0 +1,2461 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "system_prompt": "You write suggestions for an online store owner about one product.\n\nYou are given that product's facts as JSON: its views, add-to-carts and purchases, its conversion rates and the store's average rates, its ratings (overall, earlier, and in the last few days) with the store's average rating, and the complaint themes found in its low-star reviews with example review texts.\n\nWrite at most 3 suggestions, only for real weaknesses that the facts show. If nothing is weak, return no suggestions.\n\nRules:\n- Use only the facts given. Every number you write must be one of the given values.\n- Write rates as percentages with one decimal (0.0823 is 8.2%) and ratings with one decimal.\n- Each suggestion is one or two sentences: the pattern, with its numbers next to the store average, then one concrete thing the owner can check or change.\n- Never mention price, cost, discounts, brand, shipping, delivery, competitors, or anything else the facts do not contain.\n- Set \"pattern\" to low_view_to_cart, low_cart_to_purchase, low_rating or falling_rating when the suggestion is about that, and to other otherwise.",
+  "products": [
+    {
+      "itemid": 25289,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 25289,
+        "views": 130,
+        "addtocarts": 16,
+        "purchases": 4,
+        "view_to_cart_rate": 0.12307692307692308,
+        "cart_to_purchase_rate": 0.25,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 3,
+        "average_rating": 3.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 3,
+        "earlier_average_rating": 3.0,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 3.0 stars on average from 3 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzRgJsuKYujFTfeAEiw",
+        "stop_reason": "end_turn",
+        "input_tokens": 996,
+        "output_tokens": 466,
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Only 4 of 16 add-to-carts became purchases, a cart-to-purchase rate of 25.0% against the store average of 48.6%. Walk through checkout with this item yourself and check that its options, stock status and details stay clear and consistent from the cart onward.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "16",
+                  "class": "exact"
+                },
+                {
+                  "text": "25.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "This product averages 3.0 stars from 3 ratings, below the store average of 4.1, and no reviews explain why. Contact recent buyers or add a short feedback request after purchase to learn what is falling short.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 33907,
+      "rule_names": [
+        "low_cart_to_purchase"
+      ],
+      "facts": {
+        "itemid": 33907,
+        "views": 47,
+        "addtocarts": 10,
+        "purchases": 2,
+        "view_to_cart_rate": 0.2127659574468085,
+        "cart_to_purchase_rate": 0.2,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 2,
+        "average_rating": 3.5,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 1,
+        "earlier_average_rating": 4.0,
+        "recent_rating_count": 1,
+        "recent_average_rating": 3.0,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Added to cart 10 times but bought 20.0% of the time; the store average is 48.6%. Look at what happens between the cart and checkout for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "10",
+                  "class": "exact"
+                },
+                {
+                  "text": "20.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzS5siuRNi2FuSrqy2G",
+        "stop_reason": "end_turn",
+        "input_tokens": 999,
+        "output_tokens": 695,
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Shoppers want this item: view-to-cart is 21.3% against the store's 9.6%. But only 2 of 10 add-to-carts became purchases, a 20.0% cart-to-purchase rate against the store's 48.6%, so walk through checkout with this item in the cart and look for anything that blocks or confuses buyers, such as variant choices or availability messages.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "21.3%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                },
+                {
+                  "text": "10",
+                  "class": "exact"
+                },
+                {
+                  "text": "20.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 6,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "The average rating is 3.5 against the store's 4.1, and the latest rating in the last 30 days was 3.0, down from 4.0 earlier, though this rests on only 2 ratings. There are no low-star reviews to explain it, so ask recent buyers for feedback to learn what fell short before more ratings come in.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.5",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                }
+              ],
+              "exact": 6,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 37032,
+      "rule_names": [
+        "falling_rating"
+      ],
+      "facts": {
+        "itemid": 37032,
+        "views": 122,
+        "addtocarts": 21,
+        "purchases": 13,
+        "view_to_cart_rate": 0.1721311475409836,
+        "cart_to_purchase_rate": 0.6190476190476191,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 8,
+        "average_rating": 4.5,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 4,
+        "earlier_average_rating": 4.75,
+        "recent_rating_count": 4,
+        "recent_average_rating": 4.25,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "Average rating fell from 4.8 (4 ratings) to 4.2 (4 ratings) in the last 30 days. Check what changed recently for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4.8",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.2",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                }
+              ],
+              "exact": 5,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzSejQV1RWjpsM15vrq",
+        "stop_reason": "end_turn",
+        "input_tokens": 1004,
+        "output_tokens": 469,
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "The rating dipped from 4.8 across the earlier 4 ratings to 4.3 across the 4 ratings in the last 30 days, though it is still above the store average of 4.1 and there are no low-star reviews. Read the recent reviews for any new mild complaints and keep checking the rating, since a 4-rating sample is small.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4.8",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                }
+              ],
+              "exact": 7,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 116615,
+      "rule_names": [
+        "falling_rating"
+      ],
+      "facts": {
+        "itemid": 116615,
+        "views": 254,
+        "addtocarts": 37,
+        "purchases": 21,
+        "view_to_cart_rate": 0.14566929133858267,
+        "cart_to_purchase_rate": 0.5675675675675675,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 11,
+        "average_rating": 4.363636363636363,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 4,
+        "earlier_average_rating": 4.75,
+        "recent_rating_count": 7,
+        "recent_average_rating": 4.142857142857143,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "Average rating fell from 4.8 (4 ratings) to 4.1 (7 ratings) in the last 30 days. Check what changed recently for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4.8",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "7",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                }
+              ],
+              "exact": 5,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzT4ozwNg1VQdaxXrRD",
+        "stop_reason": "end_turn",
+        "input_tokens": 1012,
+        "output_tokens": 422,
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "The rating has slipped from 4.8 earlier (4 ratings) to 4.1 over the last 30 days (7 ratings), which is now only level with the store average of 4.1. There are no low-star reviews, so read the 7 recent reviews for mid-star comments and check whether anything about the product or its listing has changed recently.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4.8",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "7",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "7",
+                  "class": "exact"
+                }
+              ],
+              "exact": 7,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 233655,
+      "rule_names": [
+        "low_cart_to_purchase"
+      ],
+      "facts": {
+        "itemid": 233655,
+        "views": 225,
+        "addtocarts": 12,
+        "purchases": 2,
+        "view_to_cart_rate": 0.05333333333333334,
+        "cart_to_purchase_rate": 0.16666666666666666,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 1,
+        "average_rating": 3.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 0,
+        "earlier_average_rating": null,
+        "recent_rating_count": 1,
+        "recent_average_rating": 3.0,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Added to cart 12 times but bought 16.7% of the time; the store average is 48.6%. Look at what happens between the cart and checkout for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "12",
+                  "class": "exact"
+                },
+                {
+                  "text": "16.7%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzTSAdhznnutNpgNVJf",
+        "stop_reason": "end_turn",
+        "input_tokens": 1001,
+        "output_tokens": 575,
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 5.3% of the 225 views led to an add-to-cart, compared with the store average of 9.6%. Review the product page's photos, title and description to make sure they clearly show what the item is and why someone would want it.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "5.3%",
+                  "class": "exact"
+                },
+                {
+                  "text": "225",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Of 12 add-to-carts, only 2 became purchases (16.7%, against a store average of 48.6%). Add this item to a cart yourself and go through checkout to find anything that stops buyers, such as missing size or option choices or stock errors.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "12",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                },
+                {
+                  "text": "16.7%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "The product is rated 3.0, below the store average of 4.1, but that score comes from just 1 rating. Read that review for a specific issue, and ask recent buyers to leave reviews so the rating reflects more customers.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 234857,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 234857,
+        "views": 42,
+        "addtocarts": 3,
+        "purchases": 3,
+        "view_to_cart_rate": 0.07142857142857142,
+        "cart_to_purchase_rate": 1.0,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 3,
+        "average_rating": 2.6666666666666665,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 2,
+        "earlier_average_rating": 2.0,
+        "recent_rating_count": 1,
+        "recent_average_rating": 4.0,
+        "recent_days": 30,
+        "low_star_reviews": 2,
+        "complaints": [
+          {
+            "theme": "not as expected",
+            "count": 2,
+            "examples": [
+              "Okay at first, then disappointing."
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 2.7 stars on average from 3 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2.7",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzTv7eGbw7mFc8ytACM",
+        "stop_reason": "end_turn",
+        "input_tokens": 1059,
+        "output_tokens": 525,
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "This product averages 2.7 stars across 3 ratings, versus the store average of 4.1, and 2 low-star reviews say it was \"not as expected\" (e.g., \"Okay at first, then disappointing.\"). Compare the product description and photos with what customers actually receive, and check how the item holds up after initial use.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2.7",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 7.1% of viewers add this item to their cart (3 of 42 views), versus the store average of 9.6%. Review the product page's images and description so they set accurate expectations, since the low visible rating may also be discouraging shoppers.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "7.1%",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "42",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 249207,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 249207,
+        "views": 83,
+        "addtocarts": 9,
+        "purchases": 6,
+        "view_to_cart_rate": 0.10843373493975904,
+        "cart_to_purchase_rate": 0.6666666666666666,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 4,
+        "average_rating": 3.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 4,
+        "earlier_average_rating": 3.0,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 3.0 stars on average from 4 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzUNNxXjhDCAWEqPtG4",
+        "stop_reason": "end_turn",
+        "input_tokens": 1001,
+        "output_tokens": 368,
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "This product's average rating is 3.0, below the store average of 4.1, based on 4 ratings and none in the last 30 days. Read those 4 reviews for repeated mid-level feedback, fix what they point to, and ask the 6 buyers for reviews to build a larger, more current rating base.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "6",
+                  "class": "exact"
+                }
+              ],
+              "exact": 6,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 268702,
+      "rule_names": [
+        "low_cart_to_purchase"
+      ],
+      "facts": {
+        "itemid": 268702,
+        "views": 182,
+        "addtocarts": 10,
+        "purchases": 0,
+        "view_to_cart_rate": 0.054945054945054944,
+        "cart_to_purchase_rate": 0.0,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 0,
+        "average_rating": null,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 0,
+        "earlier_average_rating": null,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Added to cart 10 times but bought 0.0% of the time; the store average is 48.6%. Look at what happens between the cart and checkout for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "10",
+                  "class": "exact"
+                },
+                {
+                  "text": "0.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzUhWdyo1QiVB3ZRGU3",
+        "stop_reason": "end_turn",
+        "input_tokens": 990,
+        "output_tokens": 410,
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Of 10 add-to-carts, none became a purchase (0.0% cart-to-purchase vs. the store average of 48.6%). Walk through checkout for this item to confirm it can be bought, and check for stock or variant-selection errors that might block it.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "10",
+                  "class": "exact"
+                },
+                {
+                  "text": "0.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 10 of 182 viewers added this item to cart (5.5% view-to-cart vs. the store average of 9.6%). Review the product page's photos, title and description to make sure they clearly show what the item is and how it is used.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "10",
+                  "class": "exact"
+                },
+                {
+                  "text": "182",
+                  "class": "exact"
+                },
+                {
+                  "text": "5.5%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 298009,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 298009,
+        "views": 114,
+        "addtocarts": 13,
+        "purchases": 6,
+        "view_to_cart_rate": 0.11403508771929824,
+        "cart_to_purchase_rate": 0.46153846153846156,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 4,
+        "average_rating": 2.75,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 4,
+        "earlier_average_rating": 2.75,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 2.8 stars on average from 4 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2.8",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzV5KonmyW7GzGAnJCU",
+        "stop_reason": "end_turn",
+        "input_tokens": 1001,
+        "output_tokens": 389,
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "This product averages 2.8 stars from 4 ratings, well below the store average of 4.1, and none of those ratings came in the last 30 days. Read those 4 reviews to find what disappointed buyers, then check that the product description and photos match what customers actually receive.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2.8",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                }
+              ],
+              "exact": 5,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 322067,
+      "rule_names": [
+        "falling_rating"
+      ],
+      "facts": {
+        "itemid": 322067,
+        "views": 233,
+        "addtocarts": 27,
+        "purchases": 13,
+        "view_to_cart_rate": 0.11587982832618025,
+        "cart_to_purchase_rate": 0.48148148148148145,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 6,
+        "average_rating": 4.666666666666667,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 3,
+        "earlier_average_rating": 5.0,
+        "recent_rating_count": 3,
+        "recent_average_rating": 4.333333333333333,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "Average rating fell from 5.0 (3 ratings) to 4.3 (3 ratings) in the last 30 days. Check what changed recently for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "5.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.3",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                }
+              ],
+              "exact": 5,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzVXH28DVDfua4Rvncv",
+        "stop_reason": "end_turn",
+        "input_tokens": 1012,
+        "output_tokens": 382,
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "The rating slipped from 5.0 earlier to 4.3 over the last 30 days, though it is based on only 3 recent ratings and is still above the store average of 4.1. Read those 3 recent reviews for any recurring mild criticism, since there are 0 low-star reviews to explain the dip.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "5.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.3",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "0",
+                  "class": "exact"
+                }
+              ],
+              "exact": 7,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 333181,
+      "rule_names": [
+        "low_cart_to_purchase"
+      ],
+      "facts": {
+        "itemid": 333181,
+        "views": 193,
+        "addtocarts": 11,
+        "purchases": 2,
+        "view_to_cart_rate": 0.05699481865284974,
+        "cart_to_purchase_rate": 0.18181818181818182,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 1,
+        "average_rating": 2.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 1,
+        "earlier_average_rating": 2.0,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 1,
+        "complaints": [
+          {
+            "theme": "not as expected",
+            "count": 1,
+            "examples": [
+              "Below expectations."
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Added to cart 11 times but bought 18.2% of the time; the store average is 48.6%. Look at what happens between the cart and checkout for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "11",
+                  "class": "exact"
+                },
+                {
+                  "text": "18.2%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzVrnY2orcU3hfwQNWy",
+        "stop_reason": "end_turn",
+        "input_tokens": 1050,
+        "output_tokens": 472,
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Only 2 of 11 shoppers who added this item to their cart bought it, a cart-to-purchase rate of 18.2% against the store average of 48.6%. Walk through the checkout for this item yourself to look for anything that stops buyers, such as unclear variant or option choices, error messages or unexpected steps.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2",
+                  "class": "exact"
+                },
+                {
+                  "text": "11",
+                  "class": "exact"
+                },
+                {
+                  "text": "18.2%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Of 193 views, 11 led to an add-to-cart, a view-to-cart rate of 5.7% against the store average of 9.6%. Check that the main photos and the first lines of the description make clear what the product is and what it includes.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "193",
+                  "class": "exact"
+                },
+                {
+                  "text": "11",
+                  "class": "exact"
+                },
+                {
+                  "text": "5.7%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "The product's only rating is 2.0, against the store average of 4.1, and that low-star review says it was \"Below expectations.\" A single review is thin evidence, but compare the listing's description and photos with the actual product and correct anything that could set the wrong expectation.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 2,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 336034,
+      "rule_names": [
+        "falling_rating"
+      ],
+      "facts": {
+        "itemid": 336034,
+        "views": 285,
+        "addtocarts": 29,
+        "purchases": 15,
+        "view_to_cart_rate": 0.10175438596491228,
+        "cart_to_purchase_rate": 0.5172413793103449,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 6,
+        "average_rating": 4.333333333333333,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 3,
+        "earlier_average_rating": 4.666666666666667,
+        "recent_rating_count": 3,
+        "recent_average_rating": 4.0,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "Average rating fell from 4.7 (3 ratings) to 4.0 (3 ratings) in the last 30 days. Check what changed recently for this product.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4.7",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                }
+              ],
+              "exact": 5,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzWG2HHwXxHWgeLMZ3V",
+        "stop_reason": "end_turn",
+        "input_tokens": 1012,
+        "output_tokens": 341,
+        "suggestions": [
+          {
+            "pattern": "falling_rating",
+            "message": "The rating has slipped from 4.7 earlier to 4.0 over the last 30 days, now just under the store average of 4.1, though this is based on only 3 recent ratings. Read those 3 recent reviews to see whether they point to a shared issue that has crept in lately.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4.7",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                }
+              ],
+              "exact": 6,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 410100,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 410100,
+        "views": 137,
+        "addtocarts": 16,
+        "purchases": 4,
+        "view_to_cart_rate": 0.11678832116788321,
+        "cart_to_purchase_rate": 0.25,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 3,
+        "average_rating": 3.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 2,
+        "earlier_average_rating": 3.0,
+        "recent_rating_count": 1,
+        "recent_average_rating": 3.0,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 3.0 stars on average from 3 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzWaGdS5MHrbJeaxyHd",
+        "stop_reason": "end_turn",
+        "input_tokens": 999,
+        "output_tokens": 524,
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Only 4 of 16 add-to-carts became purchases, a cart-to-purchase rate of 25.0% against the store average of 48.6%. Walk through checkout for this item yourself and look for anything that stops buyers, such as required option selections, stock availability messages, or errors on the cart page.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "16",
+                  "class": "exact"
+                },
+                {
+                  "text": "25.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "This product averages 3.0 stars against the store average of 4.1, and it has held at 3.0 both earlier and in the last 30 days. With only 3 ratings and no written low-star complaints, ask recent buyers for feedback and check that the product description and photos match what customers receive.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                }
+              ],
+              "exact": 5,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 419605,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 419605,
+        "views": 125,
+        "addtocarts": 15,
+        "purchases": 6,
+        "view_to_cart_rate": 0.12,
+        "cart_to_purchase_rate": 0.4,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 4,
+        "average_rating": 3.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 4,
+        "earlier_average_rating": 3.0,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 1,
+        "complaints": [
+          {
+            "theme": "not as expected",
+            "count": 1,
+            "examples": [
+              "Below expectations."
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 3.0 stars on average from 4 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzWzLUsMDhuzFjWrhSM",
+        "stop_reason": "end_turn",
+        "input_tokens": 1040,
+        "output_tokens": 375,
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Only 40.0% of add-to-carts become purchases (6 of 15), below the store average of 48.6%. Review what shoppers see between cart and checkout for this item, such as whether key details like size or options are clear before they commit.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "40.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "6",
+                  "class": "exact"
+                },
+                {
+                  "text": "15",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "The product averages 3.0 stars across 4 ratings, below the store average of 4.1, and its low-star review says it was not as expected (\"Below expectations.\"). Compare the product description and photos against the actual item and correct anything that could set the wrong expectation.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 430894,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 430894,
+        "views": 116,
+        "addtocarts": 13,
+        "purchases": 4,
+        "view_to_cart_rate": 0.11206896551724138,
+        "cart_to_purchase_rate": 0.3076923076923077,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 3,
+        "average_rating": 3.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 2,
+        "earlier_average_rating": 3.0,
+        "recent_rating_count": 1,
+        "recent_average_rating": 3.0,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 3.0 stars on average from 3 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzXLWRX2ud4SZQU8Gfv",
+        "stop_reason": "end_turn",
+        "input_tokens": 1004,
+        "output_tokens": 508,
+        "suggestions": [
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Only 4 of 13 add-to-carts became purchases (30.8%), well below the store average of 48.6%. Walk through the checkout for this item yourself to see whether any variant selection, stock status or product detail could be stopping shoppers at the last step.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "4",
+                  "class": "exact"
+                },
+                {
+                  "text": "13",
+                  "class": "exact"
+                },
+                {
+                  "text": "30.8%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "This product averages 3.0 stars across 3 ratings, below the store average of 4.1, and it has held at 3.0 in both earlier and recent ratings. Because there are no written low-star reviews to explain it, ask recent buyers what fell short and check whether the product description matches what they receive.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 444773,
+      "rule_names": [
+        "low_rating"
+      ],
+      "facts": {
+        "itemid": 444773,
+        "views": 89,
+        "addtocarts": 6,
+        "purchases": 3,
+        "view_to_cart_rate": 0.06741573033707865,
+        "cart_to_purchase_rate": 0.5,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 3,
+        "average_rating": 3.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 3,
+        "earlier_average_rating": 3.0,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 1,
+        "complaints": [
+          {
+            "theme": "quality",
+            "count": 1,
+            "examples": [
+              "Quality could be better."
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_rating",
+            "message": "Rated 3.0 stars on average from 3 ratings; the store average is 4.1. Read its low-star reviews to find the common complaint.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzXnj16QQwGbU8zPYzV",
+        "stop_reason": "end_turn",
+        "input_tokens": 1044,
+        "output_tokens": 344,
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 6 of 89 viewers added this item to cart, a view-to-cart rate of 6.7% against the store average of 9.6%. Check whether the product page's photos and description clearly show what shoppers get.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "6",
+                  "class": "exact"
+                },
+                {
+                  "text": "89",
+                  "class": "exact"
+                },
+                {
+                  "text": "6.7%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "This product averages 3.0 stars from 3 ratings, below the store average of 4.1, and its low-star review cites quality (\"Quality could be better.\"). Inspect current stock for quality issues and make sure the listing accurately describes the materials and build.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 13142,
+      "rule_names": [
+        "low_view_to_cart"
+      ],
+      "facts": {
+        "itemid": 13142,
+        "views": 180,
+        "addtocarts": 3,
+        "purchases": 0,
+        "view_to_cart_rate": 0.016666666666666666,
+        "cart_to_purchase_rate": 0.0,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 0,
+        "average_rating": null,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 0,
+        "earlier_average_rating": null,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Viewed 180 times but added to cart 1.7% of the time; the store average is 9.6%. Review the product page to see what stops shoppers adding it to the cart.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "180",
+                  "class": "exact"
+                },
+                {
+                  "text": "1.7%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzY65o2JBtW7ftRPGfy",
+        "stop_reason": "end_turn",
+        "input_tokens": 990,
+        "output_tokens": 383,
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 3 of 180 views led to an add-to-cart, a view-to-cart rate of 1.7% against the store average of 9.6%. Review the product page's photos, title and description to make sure they clearly show what the item is and answer common shopper questions.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "180",
+                  "class": "exact"
+                },
+                {
+                  "text": "1.7%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "None of the 3 add-to-carts became a purchase, a cart-to-purchase rate of 0.0% against the store average of 48.6%, though this is based on very few carts. Test buying this item yourself to check for checkout problems such as stock or variant-selection errors.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "0.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 41976,
+      "rule_names": [
+        "low_view_to_cart"
+      ],
+      "facts": {
+        "itemid": 41976,
+        "views": 168,
+        "addtocarts": 6,
+        "purchases": 2,
+        "view_to_cart_rate": 0.03571428571428571,
+        "cart_to_purchase_rate": 0.3333333333333333,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 2,
+        "average_rating": 2.5,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 2,
+        "earlier_average_rating": 2.5,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Viewed 168 times but added to cart 3.6% of the time; the store average is 9.6%. Review the product page to see what stops shoppers adding it to the cart.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "168",
+                  "class": "exact"
+                },
+                {
+                  "text": "3.6%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzYSZ68Rd8vtD36TMun",
+        "stop_reason": "end_turn",
+        "input_tokens": 1001,
+        "output_tokens": 500,
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 3.6% of viewers add this product to their cart (6 of 168 views), well below the store average of 9.6%. Review the product page's photos, title and description to make sure they clearly show what the item is and why it's worth adding.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.6%",
+                  "class": "exact"
+                },
+                {
+                  "text": "6",
+                  "class": "exact"
+                },
+                {
+                  "text": "168",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "Of the 6 shoppers who added this item to their cart, only 2 bought it (33.3%), compared with the store average of 48.6%. Walk through checkout for this product yourself to spot anything that could make buyers drop off, such as unclear options or missing details.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "6",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                },
+                {
+                  "text": "33.3%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "This product averages 2.5 stars from 2 ratings, well below the store average of 4.1, and it has had no new ratings in the last 30 days. Contact the 2 recent buyers to ask about their experience so you can find out what is behind the low score.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2.5",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                },
+                {
+                  "text": "30",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                }
+              ],
+              "exact": 5,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 63764,
+      "rule_names": [
+        "low_view_to_cart"
+      ],
+      "facts": {
+        "itemid": 63764,
+        "views": 165,
+        "addtocarts": 5,
+        "purchases": 2,
+        "view_to_cart_rate": 0.030303030303030304,
+        "cart_to_purchase_rate": 0.4,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 1,
+        "average_rating": 2.0,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 1,
+        "earlier_average_rating": 2.0,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Viewed 165 times but added to cart 3.0% of the time; the store average is 9.6%. Review the product page to see what stops shoppers adding it to the cart.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "165",
+                  "class": "exact"
+                },
+                {
+                  "text": "3.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzYtvbsmVVLAwNhcUYF",
+        "stop_reason": "end_turn",
+        "input_tokens": 996,
+        "output_tokens": 605,
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 3.0% of viewers add this product to cart (5 of 165 views), against a store average of 9.6%. Review the product page's main photos, title and description for clarity and completeness so visitors quickly understand what they're getting.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "5",
+                  "class": "exact"
+                },
+                {
+                  "text": "165",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_rating",
+            "message": "The product's average rating is 2.0, well below the store average of 4.1, though it is based on a single rating. Read that review to see if it points to a real problem with the product or its listing, and encourage recent buyers to leave ratings so the score reflects more customers.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "2.0",
+                  "class": "exact"
+                },
+                {
+                  "text": "4.1",
+                  "class": "exact"
+                }
+              ],
+              "exact": 2,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "40.0% of add-to-carts become purchases (2 of 5), slightly below the store average of 48.6%, though the numbers are small. Walk through checkout with this product in the cart to make sure nothing, such as unclear options or errors, stops buyers from finishing.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "40.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "2",
+                  "class": "exact"
+                },
+                {
+                  "text": "5",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "itemid": 82030,
+      "rule_names": [
+        "low_view_to_cart"
+      ],
+      "facts": {
+        "itemid": 82030,
+        "views": 182,
+        "addtocarts": 3,
+        "purchases": 0,
+        "view_to_cart_rate": 0.016483516483516484,
+        "cart_to_purchase_rate": 0.0,
+        "store_view_to_cart_rate": 0.09596968091609274,
+        "store_cart_to_purchase_rate": 0.48577494692144374,
+        "rating_count": 0,
+        "average_rating": null,
+        "store_average_rating": 4.082214765100671,
+        "earlier_rating_count": 0,
+        "earlier_average_rating": null,
+        "recent_rating_count": 0,
+        "recent_average_rating": null,
+        "recent_days": 30,
+        "low_star_reviews": 0,
+        "complaints": []
+      },
+      "rules": {
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Viewed 182 times but added to cart 1.6% of the time; the store average is 9.6%. Review the product page to see what stops shoppers adding it to the cart.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "182",
+                  "class": "exact"
+                },
+                {
+                  "text": "1.6%",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 3,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      },
+      "claude": {
+        "model": "claude-opus-5-5",
+        "request_id": "req_011ChbzZQV6yPpYKm1E5dSdG",
+        "stop_reason": "end_turn",
+        "input_tokens": 990,
+        "output_tokens": 390,
+        "suggestions": [
+          {
+            "pattern": "low_view_to_cart",
+            "message": "Only 1.6% of viewers add this product to their cart (3 add-to-carts from 182 views), well below the store average of 9.6%. Review the product page's photos, title and description to make sure they clearly show what the product is and why someone would want it.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "1.6%",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "182",
+                  "class": "exact"
+                },
+                {
+                  "text": "9.6%",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          },
+          {
+            "pattern": "low_cart_to_purchase",
+            "message": "None of the 3 add-to-carts became a purchase (0.0% vs the store average of 48.6%), though 3 is a very small number. Go through checkout with this item yourself to make sure nothing blocks the purchase, such as an error or a stock or option problem.",
+            "check": {
+              "numbers": [
+                {
+                  "text": "3",
+                  "class": "exact"
+                },
+                {
+                  "text": "0.0%",
+                  "class": "exact"
+                },
+                {
+                  "text": "48.6%",
+                  "class": "exact"
+                },
+                {
+                  "text": "3",
+                  "class": "exact"
+                }
+              ],
+              "exact": 4,
+              "derived": 0,
+              "unsupported": 0,
+              "topics": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "rules": {
+      "products": 20,
+      "suggestions": 20,
+      "numbers_cited": 68,
+      "exact": 68,
+      "derived": 0,
+      "unsupported": 0,
+      "suggestions_with_unsupported_number": 0,
+      "suggestions_with_uncheckable_topic": 0,
+      "products_with_no_suggestion": 0
+    },
+    "claude": {
+      "products": 20,
+      "suggestions": 38,
+      "numbers_cited": 161,
+      "exact": 161,
+      "derived": 0,
+      "unsupported": 0,
+      "suggestions_with_unsupported_number": 0,
+      "suggestions_with_uncheckable_topic": 0,
+      "products_with_no_suggestion": 0,
+      "agrees_with_rule": 20,
+      "other_patterns": 0,
+      "input_tokens": 20201,
+      "output_tokens": 9143,
+      "cost_usd": 0.2637,
+      "not_end_turn": 0
+    }
+  }
+}
