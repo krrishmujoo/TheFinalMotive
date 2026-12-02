@@ -33,6 +33,13 @@ PRODUCT_URLS = {
     "mock": "#/p/{itemid}",
 }
 
+# The sites each store's pages are served from. The snippet runs there and
+# calls Motive from the browser, so these origins are allowed by CORS
+# (api/main.py). More can be added when hosting with MOTIVE_ALLOWED_ORIGINS.
+STORE_ORIGINS = {
+    "mock": ("http://localhost:5174", "http://127.0.0.1:5174"),
+}
+
 
 def known_store(store: str) -> bool:
     return store in STORE_DIRS and store in CONFIGS
