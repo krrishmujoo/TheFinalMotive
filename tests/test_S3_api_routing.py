@@ -55,3 +55,15 @@ def test_mistyped_paths_are_404_not_the_page(path):
 def test_root_still_serves_the_app():
     response = client.get("/")
     assert response.status_code == 200
+
+
+def test_hosted_root_points_to_the_store_and_dashboard(monkeypatch):
+    import api.main as api_main
+
+    monkeypatch.setattr(api_main, "frontend_is_built", lambda: False)
+    monkeypatch.setenv("MOTIVE_STORE_URL", "https://store.example")
+    monkeypatch.setenv("MOTIVE_DASHBOARD_URL", "https://dash.example")
+    body = client.get("/").json()
+    assert body["store"] == "https://store.example"
+    assert body["dashboard"] == "https://dash.example"
+    assert "npm run build" not in str(body)

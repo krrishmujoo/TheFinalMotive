@@ -26,6 +26,11 @@ services:
       # Issued store keys (hashes only), uploaded as a Render secret file.
       - key: MOTIVE_STORE_KEYS_FILE
         value: /etc/secrets/store_keys.json
+      # Shown at the API's root page, so visitors find the two sites.
+      - key: MOTIVE_STORE_URL
+        value: https://motive-store.onrender.com
+      - key: MOTIVE_DASHBOARD_URL
+        value: https://motive-dashboard.onrender.com
       # Optional. Without it, requests are parsed by the rule-based parser.
       - key: ANTHROPIC_API_KEY
         sync: false

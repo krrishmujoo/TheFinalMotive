@@ -223,6 +223,19 @@ def root():
             headers=INDEX_HEADERS
         )
 
+    # Hosted (render.yaml sets MOTIVE_STORE_URL and MOTIVE_DASHBOARD_URL):
+    # this is a backend only, so point visitors at the two sites instead of
+    # suggesting a frontend build the free plan couldn't run anyway.
+    store_url = os.getenv("MOTIVE_STORE_URL")
+    dashboard_url = os.getenv("MOTIVE_DASHBOARD_URL")
+    if store_url or dashboard_url:
+        return {
+            "message": "Motive API is running. This is the backend; open the store or the dashboard.",
+            "store": store_url,
+            "dashboard": dashboard_url,
+            "health": "/health",
+        }
+
     return {
         "message":
             "AI Recommender API is running",
