@@ -9,7 +9,7 @@ Walks the end-to-end flow the release demo shows, against a running Motive API:
 
     python -m scripts.release_demo                       # in-process, no server needed
     python -m scripts.release_demo --api http://localhost:8000 --key mock
-    python -m scripts.release_demo --api https://motive-api.onrender.com --key mk_...
+    python -m scripts.release_demo --api https://motive-api-9awe.onrender.com --key mk_...
 
 In-process runs write received events to a temporary folder. Against a server,
 the demo's events are stored like any shopper's.

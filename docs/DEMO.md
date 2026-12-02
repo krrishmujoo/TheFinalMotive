@@ -8,7 +8,7 @@ engagement on the dashboard.
 
 ```bash
 python -m scripts.release_demo                                   # in-process
-python -m scripts.release_demo --api https://motive-api.onrender.com --key mk_...
+python -m scripts.release_demo --api https://motive-api-9awe.onrender.com --key mk_...
 ```
 
 It fails loudly if any step breaks: no recommendations, rejected events, or
@@ -16,7 +16,7 @@ dashboard numbers that don't move by exactly one view, cart and purchase.
 
 ## Live run (in the browser)
 
-1. Open `https://motive-api.onrender.com/health` a minute early (the free plan sleeps).
+1. Open `https://motive-api-9awe.onrender.com/health` a minute early (the free plan sleeps).
 2. **Owner:** sign in at `https://motive-dashboard.onrender.com` with the store key;
    show the product table and rising/falling products.
 3. **Shopper:** open `https://motive-store.onrender.com`, pick a demo shopper,
