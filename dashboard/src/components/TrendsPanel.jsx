@@ -11,10 +11,10 @@ export function emptyTrends(direction) {
   return `No products are ${direction} this week.`;
 }
 
-export default function TrendsPanel() {
+export default function TrendsPanel({ storeKey = null }) {
   const [direction, setDirection] = useState("rising");
   const [metric, setMetric] = useState("views");
-  const { status, data, error, retry } = useAnalytics(trendsUrl({ direction, metric, n: 10 }));
+  const { status, data, error, retry } = useAnalytics(trendsUrl({ direction, metric, n: 10 }), storeKey);
   const products = data?.products ?? [];
 
   return (

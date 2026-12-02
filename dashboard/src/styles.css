@@ -47,3 +47,14 @@ tbody th { font-weight: 500; }
 .state-error { color: var(--down); }
 .state-error p { margin: 0 0 0.5rem; }
 .state-error button { font: inherit; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+
+.session { margin-left: auto; display: flex; gap: 0.75rem; align-items: center; font-size: 0.9rem; }
+.session button, .login-form button { font: inherit; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+.login { max-width: 420px; margin: 2rem auto 0; width: 100%; }
+.login h2 { margin-bottom: 0.4rem; }
+.login-form { display: flex; gap: 0.75rem; align-items: end; margin-top: 1rem; }
+.login-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); flex: 1; }
+.login-form input { font: inherit; color: var(--ink); padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; }
+.login-form button { background: var(--accent); color: #fff; border-color: var(--accent); }
+.login-form button:disabled { opacity: 0.7; cursor: default; }
+.login .state-error { margin-top: 0.75rem; }

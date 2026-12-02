@@ -1,4 +1,5 @@
-// The dashboard's only way to reach Motive (S3-03b).
+// The dashboard's only way to reach Motive's analytics (S3-03b). Once the
+// owner has signed in (S3-03), every request carries the store key.
 
 export const MESSAGES = {
   noData: "No event data has been loaded for this store yet.",
@@ -15,7 +16,9 @@ export class ApiError extends Error {
   }
 }
 
-function apiBase() {
+export const KEY_HEADER = "X-Motive-Key";
+
+export function apiBase() {
   try {
     return import.meta.env?.VITE_MOTIVE_API ?? "";
   } catch {
@@ -31,12 +34,14 @@ function detailText(detail) {
   return MESSAGES.failed;
 }
 
-export async function getJson(path, { signal, fetchImpl = globalThis.fetch } = {}) {
+export async function getJson(path, { signal, key = null, fetchImpl = globalThis.fetch } = {}) {
+  const headers = { Accept: "application/json" };
+  if (key) headers[KEY_HEADER] = key;
   let response;
   try {
     response = await fetchImpl(`${apiBase()}${path}`, {
       method: "GET",
-      headers: { Accept: "application/json" },
+      headers,
       signal,
     });
   } catch (err) {
