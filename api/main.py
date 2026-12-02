@@ -16,6 +16,7 @@ from api.funnel import router as funnel_router
 from api.snippet import router as snippet_router
 from api.ratings import router as ratings_router
 from src.snippet_service import STORE_ORIGINS
+from api.suggestions import router as suggestions_router
 
 # ============================================================
 # FastAPI application
@@ -210,6 +211,7 @@ app.include_router(events_router)
 app.include_router(funnel_router)
 app.include_router(snippet_router)
 app.include_router(ratings_router)
+app.include_router(suggestions_router)
 
 
 @app.get("/health")
