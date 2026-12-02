@@ -39,6 +39,14 @@ RATE_FIELDS = {"view_to_cart_rate", "cart_to_purchase_rate"}
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
 
+def known_items() -> set[int]:
+    """Item IDs in the store's catalog (empty if it has none)."""
+    path = STORE_DIRS["mock"] / TABLE_FILES["products"]
+    if not path.is_file():
+        return set()
+    return {int(i) for i in pd.read_csv(path, usecols=["itemid"])["itemid"]}
+
+
 def get_events() -> pd.DataFrame:
     """The store's events: its event data plus events received through POST /events.
 
@@ -112,6 +120,8 @@ def single_product_funnel(
     end: Optional[datetime] = None,
     events: pd.DataFrame = Depends(get_events),
 ):
+    if itemid not in known_items() and not (events["itemid"] == itemid).any():
+        raise HTTPException(status_code=404, detail=f"Unknown product: {itemid}")
     funnel = _funnel_or_400(events, start, end, itemids=[itemid])
     return funnel_records(funnel)[0]
 
