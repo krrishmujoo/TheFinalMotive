@@ -4,7 +4,7 @@
 
 | Service | What | URL |
 | --- | --- | --- |
-| `motive-api` | FastAPI backend: `snippet.js`, `/events`, `/analytics`, `/stores` | https://motive-api.onrender.com |
+| `motive-api` | FastAPI backend: `snippet.js`, `/events`, `/analytics`, `/stores` | https://motive-api-9awe.onrender.com |
 | `motive-store` | the mock store, loading the snippet from `motive-api` | https://motive-store.onrender.com |
 | `motive-dashboard` | the owner dashboard | https://motive-dashboard.onrender.com |
 
@@ -26,7 +26,7 @@
    `store_keys.json` with the contents of your local `data/store_keys.json`.
    Render mounts it at `/etc/secrets/store_keys.json`, which
    `MOTIVE_STORE_KEYS_FILE` points to. With it, only issued keys are accepted.
-5. Deploy. The API is ready when `https://motive-api.onrender.com/health`
+5. Deploy. The API is ready when `https://motive-api-9awe.onrender.com/health`
    returns `{"status": "healthy"}`. Loading the models takes about 30 seconds.
 
 If Render added a suffix to any service name, edit the three URLs marked

@@ -38,7 +38,7 @@ services:
     envVars:
       # URL: where motive-api runs.
       - key: MOTIVE_HOST
-        value: https://motive-api.onrender.com
+        value: https://motive-api-9awe.onrender.com
       # The mock store's issued key (scripts.issue_store_key). Set in Render.
       - key: MOTIVE_STORE_KEY
         sync: false
@@ -51,4 +51,4 @@ services:
     envVars:
       # URL: where motive-api runs.
       - key: VITE_MOTIVE_API
-        value: https://motive-api.onrender.com
+        value: https://motive-api-9awe.onrender.com
