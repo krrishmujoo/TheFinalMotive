@@ -4,6 +4,9 @@
 
 import { ApiError, KEY_HEADER, MESSAGES, apiBase } from "./api.js";
 
+// A rejected key on any later request signs the owner out (S4-01).
+export { onKeyRejected } from "./api.js";
+
 export const STORES_PATH = "/stores/current";
 export const SESSION_STORAGE_KEY = "motive-dashboard-session";
 
