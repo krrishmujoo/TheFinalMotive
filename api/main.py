@@ -20,6 +20,7 @@ from api.ratings import router as ratings_router
 from api.stores import router as stores_router
 from src.snippet_service import STORE_ORIGINS
 from api.suggestions import router as suggestions_router
+from api.recs_performance import router as recs_performance_router
 
 # ============================================================
 # FastAPI application
@@ -219,6 +220,7 @@ app.include_router(snippet_router)
 app.include_router(ratings_router)
 app.include_router(stores_router)
 app.include_router(suggestions_router)
+app.include_router(recs_performance_router)
 
 
 @app.get("/health")

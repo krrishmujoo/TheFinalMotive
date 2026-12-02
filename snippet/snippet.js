@@ -12,7 +12,9 @@
  *   - fills the placeholder with recommended products and a one-line reason
  *     each, and leaves the page unchanged if anything goes wrong;
  *   - provides window.Motive.track(event, itemid) for add-to-cart and
- *     purchase, and sends any calls the store queued before it loaded.
+ *     purchase, and sends any calls the store queued before it loaded;
+ *   - reports an impression for each recommendation card it shows and a
+ *     click when a shopper clicks one (S4-02), with navigator.sendBeacon.
  */
 (function () {
   "use strict";
@@ -110,6 +112,40 @@
     if (TRACKED_EVENTS[event]) send(event, itemid);
   }
 
+  // ---------------------------------------------------------------
+  // Recommendation impressions and clicks (S4-02)
+  // ---------------------------------------------------------------
+
+  // Beacons survive the shopper leaving the page on a click. They can't set
+  // headers, so the store key goes in the URL (it is already public in the
+  // script tag). Without sendBeacon nothing is reported.
+  var RECS_PATH = "/events/recommendations";
+  var canReport = !!(window.navigator && typeof window.navigator.sendBeacon === "function");
+
+  function report(events) {
+    if (!canReport || !events.length) return;
+    try {
+      window.navigator.sendBeacon(
+        host + RECS_PATH + "?key=" + encodeURIComponent(store),
+        JSON.stringify(events)
+      );
+    } catch (e) {
+      /* never break the store's page */
+    }
+  }
+
+  function recsEvent(type, itemid, rank, contextItemid) {
+    var event = {
+      timestamp: Date.now(),
+      visitorid: visitorId(),
+      type: type,
+      itemid: itemid,
+      rank: rank,
+    };
+    if (contextItemid !== null) event.context_itemid = contextItemid;
+    return event;
+  }
+
   // Take over the store's stub and send what it queued.
   var queued = (window.Motive && window.Motive.queue) || [];
   window.Motive = { track: track, version: "1" };
@@ -154,8 +190,15 @@
     }
   }
 
-  function render(placeholder, data) {
+  function onCardClick(itemid, rank, contextItemid) {
+    return function () {
+      report([recsEvent("click", itemid, rank, contextItemid)]);
+    };
+  }
+
+  function render(placeholder, data, contextItemid) {
     var cards = [];
+    var shown = [];
     for (var i = 0; i < data.recommendations.length; i++) {
       var rec = data.recommendations[i];
       var product = data.products && data.products[String(rec.itemid)];
@@ -164,6 +207,13 @@
       var card = element(product.url ? "a" : "div", "motive-card");
       if (product.url) card.href = product.url;
       card.setAttribute("data-motive-rec-itemid", String(rec.itemid));
+
+      var recItem = asId(rec.itemid);
+      var rank = asId(rec.rank) || i + 1;
+      if (canReport && recItem !== null) {
+        card.addEventListener("click", onCardClick(recItem, rank, contextItemid));
+        shown.push([recItem, rank]);
+      }
 
       var image = element("img");
       image.src = product.image;
@@ -190,6 +240,12 @@
 
     addStyle();
     placeholder.appendChild(section);
+
+    var impressions = [];
+    for (var s = 0; s < shown.length; s++) {
+      impressions.push(recsEvent("impression", shown[s][0], shown[s][1], contextItemid));
+    }
+    report(impressions);
   }
 
   function fill(placeholder) {
@@ -208,7 +264,7 @@
       .then(function (data) {
         // The shopper may have moved on, or the store may have filled it.
         if (!placeholder.isConnected || placeholder.childNodes.length) return;
-        render(placeholder, data);
+        render(placeholder, data, itemid);
       })
       .catch(function () {
         /* backend unavailable: the page stays as the store built it */
