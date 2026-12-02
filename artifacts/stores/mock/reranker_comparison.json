@@ -25,5 +25,5 @@
     "ndcg@10": 0.19279326461850765,
     "evaluated_users": 163
   },
-  "compared_tree_path": "/Users/krrishmujoo/Library/Application Support/Claude/scratch-workspaces/96860314-8e6d-44b7-b785-ec009b4b1c70/e0cd133e-72a7-4aec-8815-774663dc7ccb/scratch-2026-12-01-380ad9/team/artifacts/reranker_tree.pkl"
+  "compared_tree_path": "artifacts/reranker_tree.pkl"
 }

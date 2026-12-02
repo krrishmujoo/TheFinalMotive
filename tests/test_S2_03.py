@@ -206,11 +206,13 @@ def test_S2_03_api_single_product_null_rate_and_date_range(client):
 
 
 def test_S2_03_api_single_product_without_events_returns_zeros(client):
-    response = client.get("/analytics/products/999/funnel")
+    # A product in the store's catalog that has no events in the fixture.
+    itemid = min(funnel_api.known_items())
+    response = client.get(f"/analytics/products/{itemid}/funnel")
 
     assert response.status_code == 200
     assert response.json() == {
-        "itemid": 999,
+        "itemid": itemid,
         "views": 0,
         "addtocarts": 0,
         "purchases": 0,
@@ -389,3 +391,16 @@ def test_S2_03_non_standard_events_file_returns_503(monkeypatch, tmp_path):
         assert response.json() == {
             "detail": "Event data is not in the standard event format."
         }
+
+
+def test_S2_03_unknown_product_is_404_not_zeros(monkeypatch):
+    from api.main import app as main_app
+
+    monkeypatch.delenv(funnel_api.EVENTS_PATH_ENV, raising=False)
+    client = TestClient(main_app)
+    assert client.get("/analytics/products/999999999/funnel").status_code == 404
+
+    catalog_item = next(iter(funnel_api.known_items()))
+    response = client.get(f"/analytics/products/{catalog_item}/funnel")
+    assert response.status_code == 200
+    assert response.json()["itemid"] == catalog_item

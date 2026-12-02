@@ -610,6 +610,11 @@ if (
 ):
     import json
 
+    def _repo_relative(path) -> str:
+        path = Path(path).resolve()
+        root = Path(__file__).resolve().parents[1]
+        return path.relative_to(root).as_posix() if root in path.parents else path.name
+
     with open(config.compare_model_path, "rb") as f:
         compare_artifact = pickle.load(f)
 
@@ -629,7 +634,8 @@ if (
             score_column="compare_tree_score",
             k=10
         ),
-        "compared_tree_path": str(config.compare_model_path),
+        # Relative to the repository, so no one's own folder path is committed.
+        "compared_tree_path": _repo_relative(config.compare_model_path),
     }
 
     print("\n--- RETRAINED vs COMPARED TREE (same validation users) ---")
