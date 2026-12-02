@@ -114,7 +114,7 @@ def test_S3_03_dev_server_forwards_stores():
 
 
 def test_S3_03_panels_pass_the_key_to_every_analytics_request():
-    assert "getJson(url, { signal: controller.signal, key: storeKey })" in read("src/components/useAnalytics.js")
+    assert "getJson(url, { signal: controller.signal, key: storeKey" in read("src/components/useAnalytics.js")
     assert "useAnalytics(url, storeKey)" in read("src/components/ProductTable.jsx")
     assert "storeKey)" in read("src/components/TrendsPanel.jsx")
 
@@ -123,9 +123,11 @@ def test_S3_03_panels_pass_the_key_to_every_analytics_request():
 
 def test_S3_03_app_shows_login_until_signed_in_then_the_dashboard():
     app = read("src/App.jsx")
-    assert "{!checking && !session && <LoginPage onSignedIn={signIn} />}" in app
+    assert "{!checking && !session && <LoginPage onSignedIn={signIn}" in app
     # The panels (and so every analytics request) only render with a session.
-    assert re.search(r"\{!checking && session && \(\s*<>\s*<ProductTable storeKey=\{session.key\} />\s*<TrendsPanel storeKey=\{session.key\} />", app)
+    # (S4-01 adds the product page, which also renders only with a session.)
+    assert re.search(r"\{!checking && session && route.page === \"overview\" && \(\s*<>\s*<ProductTable storeKey=\{session.key\} />\s*<TrendsPanel storeKey=\{session.key\} />", app)
+    assert re.search(r"\{!checking && session && route.page === \"product\" && \(\s*<ProductPage", app)
     assert "Store: {session.store}" in app
     assert "Sign out" in app
 

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import { formatCount, formatRate } from "../lib/format.js";
 import { SIZES, dateRange, funnelUrl } from "../lib/query.js";
+import { productHref } from "../lib/route.js";
 import useAnalytics from "./useAnalytics.js";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
 
@@ -109,7 +110,9 @@ export default function ProductTable({ storeKey = null }) {
           <tbody>
             {products.map((p) => (
               <tr key={p.itemid}>
-                <th scope="row">Item {p.itemid}</th>
+                <th scope="row">
+                  <a href={productHref(p.itemid)}>Item {p.itemid}</a>
+                </th>
                 {COLUMNS.map((c) => (
                   <td key={c.field} className="num">
                     {c.format(p[c.field])}
