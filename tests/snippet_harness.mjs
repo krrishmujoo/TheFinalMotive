@@ -93,6 +93,7 @@ function fakeFetch(url, options = {}) {
   fetches.push({
     url,
     method: options.method || "GET",
+    key: (options.headers || {})["X-Motive-Key"],
     body: options.body ? JSON.parse(options.body) : undefined,
   });
   if (url.includes("/snippet/recommendations")) {

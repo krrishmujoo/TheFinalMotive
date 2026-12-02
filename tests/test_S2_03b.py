@@ -58,7 +58,7 @@ def client():
     app = FastAPI()
     app.include_router(funnel_api.router)
     app.dependency_overrides[funnel_api.get_events] = lambda: events
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 # Criterion 1
@@ -223,7 +223,7 @@ def test_S2_03b_api_default_as_of_and_ties():
     app = FastAPI()
     app.include_router(funnel_api.router)
     app.dependency_overrides[funnel_api.get_events] = lambda: tied
-    body = TestClient(app).get("/analytics/products/trends").json()
+    body = TestClient(app, headers={"X-Motive-Key": "mock"}).get("/analytics/products/trends").json()
 
     assert body["as_of"] == "2015-09-10T00:00:00Z"
     assert [p["itemid"] for p in body["products"]] == [20, 30]
@@ -233,7 +233,7 @@ def test_S2_03b_api_no_events():
     app = FastAPI()
     app.include_router(funnel_api.router)
     app.dependency_overrides[funnel_api.get_events] = lambda: _events().iloc[0:0]
-    body = TestClient(app).get("/analytics/products/trends").json()
+    body = TestClient(app, headers={"X-Motive-Key": "mock"}).get("/analytics/products/trends").json()
 
     assert body["as_of"] is None
     assert body["products"] == []

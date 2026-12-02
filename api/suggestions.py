@@ -9,6 +9,7 @@ import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from api.funnel import get_events
+from api.stores import require_store
 from src.complaints import product_complaints
 from src.store_data import (
     RATING_COLUMNS,
@@ -35,9 +36,9 @@ BAD_REVIEWS = "Review data is not in the store reviews format."
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
 
-def get_ratings() -> pd.DataFrame:
+def get_ratings(store: str = Depends(require_store)) -> pd.DataFrame:
     """Store ratings from the CSV named by MOTIVE_RATINGS_PATH, validated."""
-    path = Path(os.getenv(RATINGS_PATH_ENV) or DEFAULT_RATINGS_PATH)
+    path = Path(os.getenv(RATINGS_PATH_ENV) or STORE_DIRS[store] / TABLE_FILES["ratings"])
 
     if not path.is_file():
         raise HTTPException(status_code=503, detail="No rating data loaded.")
@@ -65,9 +66,9 @@ def suggestions_for_product(
     }
 
 
-def get_reviews() -> pd.DataFrame:
+def get_reviews(store: str = Depends(require_store)) -> pd.DataFrame:
     """Store reviews from the CSV named by MOTIVE_REVIEWS_PATH, validated."""
-    path = Path(os.getenv(REVIEWS_PATH_ENV) or DEFAULT_REVIEWS_PATH)
+    path = Path(os.getenv(REVIEWS_PATH_ENV) or STORE_DIRS[store] / TABLE_FILES["reviews"])
 
     if not path.is_file():
         raise HTTPException(status_code=503, detail="No review data loaded.")

@@ -1,9 +1,9 @@
 """The snippet and the recommendations it shows (S3-01).
 
     GET /snippet.js                       the script stores load (snippet/snippet.js)
-    GET /snippet/recommendations?store=mock&visitorid=939872&itemid=461686&k=4
+    GET /snippet/recommendations?visitorid=939872&itemid=461686&k=4   (header X-Motive-Key)
 
-Store API keys replace the plain store name in Sprint 3 (Stores-and-hosting).
+The store comes from the X-Motive-Key header (src/stores.py).
 """
 
 from __future__ import annotations
@@ -11,7 +11,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
+
+from api.stores import require_store
 from fastapi.responses import FileResponse
 
 from src.snippet_service import DEFAULT_K, MAX_K, known_store, snippet_recommendations
@@ -33,13 +35,13 @@ def snippet_js():
 
 @router.get("/snippet/recommendations")
 def recommendations(
-    store: str = Query(..., description="The store the page belongs to"),
+    store: str = Depends(require_store),
     visitorid: int = Query(..., ge=0, description="Shopper ID from the page or guest cookie"),
     itemid: Optional[int] = Query(None, ge=0, description="Product on the page, if any"),
     k: int = Query(DEFAULT_K, ge=1, le=MAX_K),
 ):
     if not known_store(store):
-        raise HTTPException(status_code=404, detail=f"Unknown store: {store}")
+        raise HTTPException(status_code=404, detail=f"No recommendations set up for store: {store}")
     try:
         return snippet_recommendations(store, visitorid, itemid=itemid, k=k)
     except Exception as exc:  # the snippet leaves the page unchanged on any error

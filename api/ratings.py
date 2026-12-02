@@ -15,7 +15,9 @@ import math
 from typing import Optional
 
 import pandas as pd
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
+
+from api.stores import require_store
 
 from src.rating_trend import rating_trend
 from src.ratings import ratings_summary
@@ -67,7 +69,7 @@ def _trend(data, start: str, end: str, period_days: int, itemids=None) -> list[d
 
 @router.get("/ratings")
 def all_ratings(
-    store: str = "mock",
+    store: str = Depends(require_store),
     include_unrated: bool = Query(False, description="Also list catalog products with no ratings"),
 ):
     data = _store(store)
@@ -76,7 +78,7 @@ def all_ratings(
 
 
 @router.get("/products/{itemid}/ratings")
-def product_ratings(itemid: int, store: str = "mock"):
+def product_ratings(itemid: int, store: str = Depends(require_store)):
     data = _store(store)
     _known_product(data, itemid)
     return _records(ratings_summary(data.ratings, data.reviews, itemids=[itemid]))[0]
@@ -87,7 +89,7 @@ def ratings_trend(
     start: str,
     end: str,
     period_days: int = Query(7, ge=1, le=366),
-    store: str = "mock",
+    store: str = Depends(require_store),
 ):
     data = _store(store)
     return {"store": store, "periods": _trend(data, start, end, period_days)}
@@ -99,7 +101,7 @@ def product_rating_trend(
     start: str,
     end: str,
     period_days: int = Query(7, ge=1, le=366),
-    store: str = "mock",
+    store: str = Depends(require_store),
 ):
     data = _store(store)
     _known_product(data, itemid)

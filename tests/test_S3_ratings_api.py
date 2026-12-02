@@ -10,7 +10,7 @@ from src.rating_trend import rating_trend
 from src.ratings import ratings_summary
 from src.store_data import load_store
 
-client = TestClient(app)
+client = TestClient(app, headers={"X-Motive-Key": "mock"})
 DATA = load_store("mock")
 RATED = int(DATA.ratings["itemid"].value_counts().index[0])
 UNRATED = next(int(i) for i in DATA.products["itemid"] if i not in set(DATA.ratings["itemid"]))
@@ -55,7 +55,7 @@ def test_unrated_catalog_product_has_no_average():
 def test_unknown_product_and_store_are_404():
     assert client.get("/analytics/products/999999999/ratings").status_code == 404
     assert client.get("/analytics/products/999999999/rating-trend?start=0&end=1").status_code == 404
-    assert client.get("/analytics/ratings?store=nope").status_code == 404
+    assert client.get("/analytics/ratings", headers={"X-Motive-Key": "nope"}).status_code == 401
 
 
 def test_trend_matches_the_function():

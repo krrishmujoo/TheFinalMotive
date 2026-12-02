@@ -35,7 +35,7 @@ PRODUCT = 461686          # a mock catalog product
 
 @pytest.fixture(scope="module")
 def client():
-    return TestClient(api_main.app)
+    return TestClient(api_main.app, headers={"X-Motive-Key": "mock"})
 
 
 @pytest.fixture(scope="module")
@@ -98,8 +98,9 @@ def test_1_logged_in_shopper_and_product_are_read_from_the_page():
                          response=SAMPLE_RESPONSE)
     request = [f for f in result["fetches"] if "/snippet/recommendations" in f["url"]][0]
     assert request["url"] == (
-        f"http://motive.test/snippet/recommendations?store=mock&visitorid={SHOPPER}&k=4&itemid={PRODUCT}"
+        f"http://motive.test/snippet/recommendations?visitorid={SHOPPER}&k=4&itemid={PRODUCT}"
     )
+    assert request["key"] == "mock"  # the store key goes in X-Motive-Key, not the URL
     assert GUEST_COOKIE not in result["cookie"]  # logged-in shoppers get no guest cookie
 
 
@@ -172,10 +173,10 @@ def test_2_current_product_and_out_of_stock_products_are_left_out(catalog):
 
 
 def test_2_endpoint_errors(client):
-    assert client.get("/snippet/recommendations", params={"store": "nope", "visitorid": 1}).status_code == 404
-    assert client.get("/snippet/recommendations", params={"store": "mock"}).status_code == 422
-    assert client.get("/snippet/recommendations",
-                      params={"store": "mock", "visitorid": 1, "k": 99}).status_code == 422
+    assert client.get("/snippet/recommendations", params={"visitorid": 1},
+                      headers={"X-Motive-Key": "nope"}).status_code == 401
+    assert client.get("/snippet/recommendations").status_code == 422
+    assert client.get("/snippet/recommendations", params={"visitorid": 1, "k": 99}).status_code == 422
 
 
 def test_2_snippet_is_served(client):
@@ -300,7 +301,7 @@ def test_5_queued_and_later_calls_are_sent():
 
 def test_5_events_the_snippet_sends_are_accepted(tmp_path, monkeypatch):
     monkeypatch.setattr(api_events, "event_store", EventStore(received_root=tmp_path))
-    client = TestClient(api_main.app)
+    client = TestClient(api_main.app, headers={"X-Motive-Key": "mock"})
     result = run_snippet(bodyVisitorId=str(SHOPPER), placeholderItemId=str(PRODUCT),
                          queue=[["addtocart", PRODUCT]], after=[["transaction", PRODUCT]],
                          response=SAMPLE_RESPONSE)

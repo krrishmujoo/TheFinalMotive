@@ -131,3 +131,16 @@ The snippet receives:
   same way.
 - If Motive can't be reached or returns an error, the snippet leaves the
   placeholder empty and the page works as before.
+
+## 6. Store keys (Stores-and-hosting)
+
+Every request the snippet or the dashboard sends carries the store's key in
+an `X-Motive-Key` header: `POST /events`, `/snippet/recommendations`, every
+`/analytics/...` endpoint and `/stores/current`. The store comes from the key
+only; there is no `store` parameter, so a request can only read or write the
+data of the store its key belongs to. A missing or unknown key gets `401`.
+
+The key is the value of `data-motive-store` on the script tag. Keys are
+issued with `python -m scripts.issue_store_key --store <store>`; only their
+hashes are kept, in the gitignored `data/store_keys.json`. In development,
+while no keys file exists, a store's name (`mock`) works as its key.

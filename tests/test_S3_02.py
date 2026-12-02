@@ -258,7 +258,7 @@ def client():
     app.include_router(suggestions_api.router)
     app.dependency_overrides[funnel_api.get_events] = lambda: events
     app.dependency_overrides[suggestions_api.get_ratings] = lambda: ratings
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 def test_S3_02_api_returns_product_suggestions(client):
@@ -284,7 +284,7 @@ def _client_with_real_ratings():
     app = FastAPI()
     app.include_router(suggestions_api.router)
     app.dependency_overrides[funnel_api.get_events] = lambda: events
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 def test_S3_02_api_reads_ratings_path_from_env(monkeypatch, tmp_path):
@@ -302,7 +302,7 @@ def test_S3_02_default_ratings_are_the_mock_store(monkeypatch):
     mock = Path(__file__).resolve().parents[1] / "data" / "mock" / "ratings.csv"
 
     assert suggestions_api.DEFAULT_RATINGS_PATH.resolve() == mock
-    assert len(suggestions_api.get_ratings()) > 0
+    assert len(suggestions_api.get_ratings("mock")) > 0
 
 
 def test_S3_02_api_503_without_ratings_file(monkeypatch, tmp_path):
@@ -338,7 +338,7 @@ def test_S3_02_main_app_routes_suggestions(monkeypatch):
 
     monkeypatch.delenv(funnel_api.EVENTS_PATH_ENV, raising=False)
     monkeypatch.delenv(suggestions_api.RATINGS_PATH_ENV, raising=False)
-    client = TestClient(api_main.app)
+    client = TestClient(api_main.app, headers={"X-Motive-Key": "mock"})
 
     response = client.get("/analytics/products/1/suggestions")
 

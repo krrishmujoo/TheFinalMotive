@@ -28,13 +28,13 @@ def store(tmp_path):
 @pytest.fixture
 def client(store, monkeypatch):
     monkeypatch.setattr(api_events, "event_store", store)
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 # 1. POST /events stores views, add-to-carts and purchases per store -----
 
 def test_1_single_event_is_stored(client, store):
-    response = client.post("/events?store=mock", json=view())
+    response = client.post("/events", json=view())
     assert response.status_code == 200
     assert response.json() == {"store": "mock", "accepted": 1, "duplicates": 0}
     assert store.read("mock").to_dict("records")[0]["itemid"] == ITEM
@@ -53,9 +53,10 @@ def test_1_all_three_event_types_are_stored(client, store):
     assert pd.isna(events["transactionid"].iloc[0])
 
 
-def test_1_store_defaults_to_mock_and_unknown_store_is_404(client):
+def test_1_store_comes_from_the_key(client):
     assert client.post("/events", json=view()).status_code == 200
-    assert client.post("/events?store=nope", json=view()).status_code == 404
+    assert client.post("/events", json=view(), headers={"X-Motive-Key": "nope"}).status_code == 401
+    assert client.post("/events", json=view(), headers={"X-Motive-Key": ""}).status_code == 401
 
 
 def test_1_stores_are_kept_apart(tmp_path):
