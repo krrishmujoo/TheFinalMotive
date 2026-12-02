@@ -35,6 +35,7 @@ from typing import Callable, Iterable, Mapping, Optional, Sequence
 
 import numpy as np
 import pandas as pd
+from scipy.sparse import csr_matrix
 
 K = 10
 SEGMENTS = ("new_user", "low_history", "established")
@@ -232,16 +233,18 @@ def check_untouched(recommender, before: pd.DataFrame, after: pd.DataFrame, conf
 
     popularity = recommender.popularity_model.weighted_popularity
     rebuilt = build_weighted_popularity(before, config.interaction_weights)
-    top = min(100, len(rebuilt))
+    # Every item's score must match. Order is not compared: the original
+    # Retailrocket build broke score ties in a machine-dependent order.
     same_popularity = (
         len(popularity) == len(rebuilt)
-        and list(popularity.index[:top]) == list(rebuilt.index[:top])
-        and np.allclose(popularity.values[:top], rebuilt.values[:top])
+        and set(popularity.index) == set(rebuilt.index)
+        and np.allclose(popularity.sort_index().to_numpy(dtype=float),
+                        rebuilt.sort_index().to_numpy(dtype=float))
     )
     record(
         "popularity_from_pre_split_events",
         same_popularity,
-        f"top {top} items and scores rebuilt from pre-split events",
+        f"all {len(rebuilt):,} item scores rebuilt from pre-split events",
     )
 
     if covisitation_map is not None:
@@ -298,6 +301,39 @@ class _CandidateRecorder:
         self.generator.generate = self.original
 
 
+class _PreTransposed(csr_matrix):
+    """The item matrix with its transpose converted to CSR once.
+
+    ContentRecommender computes `matrix[row] @ matrix.T`, and SciPy converts
+    the transpose to CSR on every call (about 0.24 s on Retailrocket, most of
+    a shopper's time). This hands SciPy that same converted matrix, so the
+    similarities are identical; only the repeated conversion is skipped.
+    """
+
+    def transpose(self, axes=None, copy=False):
+        if axes is None and not copy and getattr(self, "_transposed", None) is not None:
+            return self._transposed
+        return csr_matrix(self).transpose(axes=axes, copy=copy)
+
+
+class _FasterContent:
+    """Swaps in _PreTransposed for the duration of an evaluation."""
+
+    def __init__(self, recommender):
+        self.content = recommender.content_model
+        self.original = self.content.normalized_item_matrix
+
+    def __enter__(self):
+        if isinstance(self.original, csr_matrix):
+            fast = _PreTransposed(self.original)
+            fast._transposed = self.original.T.tocsr()
+            self.content.normalized_item_matrix = fast
+        return self
+
+    def __exit__(self, *exc):
+        self.content.normalized_item_matrix = self.original
+
+
 def evaluate(recommender, before: pd.DataFrame, after: pd.DataFrame, k: int = K,
              max_users_per_segment: Optional[int] = 1000, seed: int = 42,
              progress: Optional[Callable[[str], None]] = None) -> dict:
@@ -326,7 +362,7 @@ def evaluate(recommender, before: pd.DataFrame, after: pd.DataFrame, k: int = K,
     log(f"running the full system for {len(to_run):,} known shoppers")
 
     system_lists, pools = {}, {}
-    with _CandidateRecorder(recommender) as recorder:
+    with _CandidateRecorder(recommender) as recorder, _FasterContent(recommender):
         for i, visitor in enumerate(to_run, start=1):
             recorder.last = None
             recs = recommender.recommend(visitor, k=k)

@@ -22,6 +22,7 @@ from src.evaluation import (
     summarize,
     weighted_summary,
     wilson_interval,
+    _FasterContent,
 )
 from src.recommender import Recommender
 
@@ -181,8 +182,21 @@ def test_S4_03_full_system_runs_on_the_held_out_period(mock):
 def test_S4_03_evaluation_does_not_change_the_recommender(mock):
     _, recommender, before, after, _ = mock
     generate = recommender.candidate_generator.generate
+    matrix = recommender.content_model.normalized_item_matrix
     evaluate(recommender, before, after, max_users_per_segment=2)
     assert recommender.candidate_generator.generate == generate
+    assert recommender.content_model.normalized_item_matrix is matrix
+
+
+def test_S4_03_faster_content_lookup_gives_identical_recommendations(mock):
+    config, _, _, after, _ = mock
+    shoppers = sorted(after["visitorid"].unique())[:25]
+    plain, fast = Recommender(config), Recommender(config)
+    with _FasterContent(fast):
+        for visitor in shoppers:
+            a, b = plain.recommend(visitor, k=10), fast.recommend(visitor, k=10)
+            assert a["itemid"].tolist() == b["itemid"].tolist()
+            assert (a["score"].to_numpy() == b["score"].to_numpy()).all()
 
 
 # ------------------------------------------------------------------
