@@ -10,6 +10,7 @@ from typing import Literal, Optional
 import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 
+import api.events as events_api
 from src.funnel import (
     default_as_of,
     funnel_records,
@@ -39,24 +40,35 @@ router = APIRouter(prefix="/analytics", tags=["analytics"])
 
 
 def get_events() -> pd.DataFrame:
-    """Store events from the CSV named by MOTIVE_EVENTS_PATH.
+    """The store's events: its event data plus events received through POST /events.
 
-    Read through src.store_data.read_events, the same reader the pipeline
-    uses, so mock data and events received through POST /events give the
-    same numbers.
+    MOTIVE_EVENTS_PATH, when set, names one CSV to read instead (no received
+    events are added). Everything is read through src.store_data.read_events,
+    the same reader the pipeline uses. An event that exactly repeats one
+    already in the store's data counts once, as POST /events does.
     """
-    path = Path(os.getenv(EVENTS_PATH_ENV) or DEFAULT_EVENTS_PATH)
+    override = os.getenv(EVENTS_PATH_ENV)
+    path = Path(override or DEFAULT_EVENTS_PATH)
 
     if not path.is_file():
         raise HTTPException(status_code=503, detail="No event data loaded.")
 
     try:
-        return read_events(path)
+        events = read_events(path)
+        if override:
+            return events
+        received = events_api.event_store.read("mock")
     except ValueError as exc:
         raise HTTPException(
             status_code=503,
             detail="Event data is not in the standard event format.",
         ) from exc
+
+    if received.empty:
+        return events
+    combined = pd.concat([events, received], ignore_index=True)
+    combined = combined.drop_duplicates(ignore_index=True)
+    return combined.sort_values("timestamp", kind="stable", ignore_index=True)
 
 
 def _funnel_or_400(events, start, end, itemids=None) -> pd.DataFrame:

@@ -173,3 +173,39 @@ def test_4_received_events_give_the_same_funnel_and_trends(client, store):
         trends = weekly_change(mock, metric=metric)
         assert len(trends) > 0
         pd.testing.assert_frame_equal(weekly_change(received, metric=metric), trends)
+
+
+def _funnel(client, itemid):
+    response = client.get(f"/analytics/products/{itemid}/funnel")
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_4_events_received_through_post_reach_the_owner_numbers(client, monkeypatch):
+    monkeypatch.delenv("MOTIVE_EVENTS_PATH", raising=False)
+    before = _funnel(client, ITEM)
+
+    last = int(read_events(MOCK_DIR / "events.csv")["timestamp"].max())
+    new = [
+        view(timestamp=last + 1_000),
+        view(timestamp=last + 2_000, event="addtocart"),
+        view(timestamp=last + 3_000, event="transaction", transactionid=99),
+    ]
+    assert client.post("/events", json=new).json()["accepted"] == 3
+
+    after = _funnel(client, ITEM)
+    assert after["views"] == before["views"] + 1
+    assert after["addtocarts"] == before["addtocarts"] + 1
+    assert after["purchases"] == before["purchases"] + 1
+
+
+def test_4_received_copy_of_a_mock_event_counts_once(client, monkeypatch):
+    monkeypatch.delenv("MOTIVE_EVENTS_PATH", raising=False)
+    mock = read_events(MOCK_DIR / "events.csv")
+    record = mock.iloc[0].astype(object).to_dict()
+    itemid = int(record["itemid"])
+    before = _funnel(client, itemid)
+
+    payload = {k: (int(v) if k != "event" else v) for k, v in record.items() if not pd.isna(v)}
+    assert client.post("/events", json=payload).json()["accepted"] == 1
+    assert _funnel(client, itemid) == before
