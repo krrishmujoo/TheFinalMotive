@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.events import router as events_router
 from api.funnel import router as funnel_router
+from api.snippet import router as snippet_router
 
 # ============================================================
 # FastAPI application
@@ -33,6 +34,9 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        # The mock store's site, where the snippet runs (S3-01).
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -53,6 +57,8 @@ API_PATH_PREFIXES = {
     "recommend",
     "events",
     "analytics",
+    "snippet",
+    "snippet.js",
     "health",
     "docs",
     "redoc",
@@ -185,6 +191,7 @@ def root():
 
 app.include_router(events_router)
 app.include_router(funnel_router)
+app.include_router(snippet_router)
 
 
 @app.get("/health")
