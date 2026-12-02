@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.events import router as events_router
 from api.funnel import router as funnel_router
+from api.suggestions import router as suggestions_router
 
 # ============================================================
 # FastAPI application
@@ -185,6 +186,7 @@ def root():
 
 app.include_router(events_router)
 app.include_router(funnel_router)
+app.include_router(suggestions_router)
 
 
 @app.get("/health")
