@@ -52,8 +52,12 @@ redeploy.
 - **Received events don't survive a restart.** `POST /events` writes to
   `data/received/`, and the free plan's disk is reset on every deploy or
   restart. A persistent disk (paid plan) mounted at `data/received` keeps them.
-- **Memory.** The free plan has 512 MB. If the API is killed for running out
-  of memory, move `motive-api` to the Starter plan.
+- **Memory.** The free plan has 512 MB. The API starts at about 150 MB because
+  the Retailrocket model loads only on the first `/recommend` or
+  `/recommend/intelligent` call (the original shopper page). That call takes it
+  to about 900 MB, which the free plan can't hold; the store, snippet and
+  dashboard never make it. To serve the original shopper page too, move
+  `motive-api` to a plan with at least 1 GB.
 - **Store keys are visible in store pages.** The snippet's key sits in the
   store's HTML, like any embed key. The dashboard currently signs in with the
   same key, so anyone who reads a store's page source can open its dashboard.
