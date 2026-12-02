@@ -143,3 +143,33 @@ def test_4_mock_events_sent_through_post_read_the_same(client, store):
 
     received = store.read("mock")
     pd.testing.assert_frame_equal(received, mock.reset_index(drop=True))
+
+
+def _post_all(client, events: pd.DataFrame, batch: int = 5_000) -> None:
+    records = events.astype(object).to_dict("records")
+    for start in range(0, len(records), batch):
+        payload = [{k: v for k, v in r.items() if not pd.isna(v)} for r in records[start:start + batch]]
+        response = client.post("/events", json=payload)
+        assert response.status_code == 200, response.text
+        assert response.json()["duplicates"] == 0
+
+
+def test_4_received_events_give_the_same_funnel_and_trends(client, store):
+    from src.funnel import product_funnel, weekly_change
+
+    mock = read_events(MOCK_DIR / "events.csv")
+    _post_all(client, mock)
+    received = store.read("mock")
+    assert len(received) == len(mock)
+
+    pd.testing.assert_frame_equal(product_funnel(received), product_funnel(mock))
+    # A date range covering the middle third of the data.
+    first, last = int(mock["timestamp"].min()), int(mock["timestamp"].max())
+    start, end = first + (last - first) // 3, first + 2 * (last - first) // 3
+    windowed = product_funnel(mock, start=start, end=end)
+    assert 0 < windowed["views"].sum() < product_funnel(mock)["views"].sum()
+    pd.testing.assert_frame_equal(product_funnel(received, start=start, end=end), windowed)
+    for metric in ("views", "addtocarts", "purchases"):
+        trends = weekly_change(mock, metric=metric)
+        assert len(trends) > 0
+        pd.testing.assert_frame_equal(weekly_change(received, metric=metric), trends)
