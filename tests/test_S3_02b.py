@@ -157,7 +157,7 @@ def client():
     app = FastAPI()
     app.include_router(suggestions_api.router)
     app.dependency_overrides[suggestions_api.get_reviews] = lambda: reviews
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 def test_S3_02b_api_returns_complaints(client):
@@ -190,7 +190,7 @@ def test_S3_02b_api_rejects_bad_max_stars(client, value):
 def _client_with_real_reviews():
     app = FastAPI()
     app.include_router(suggestions_api.router)
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 def test_S3_02b_api_reads_reviews_path_from_env(monkeypatch, tmp_path):
@@ -215,7 +215,7 @@ def test_S3_02b_default_reviews_are_the_mock_store(monkeypatch):
     mock = Path(__file__).resolve().parents[1] / "data" / "mock" / "reviews.csv"
 
     assert suggestions_api.DEFAULT_REVIEWS_PATH.resolve() == mock
-    assert len(suggestions_api.get_reviews()) > 0
+    assert len(suggestions_api.get_reviews("mock")) > 0
 
 
 def test_S3_02b_api_503_without_reviews_file(monkeypatch, tmp_path):
@@ -261,7 +261,7 @@ def test_S3_02b_suggestions_endpoint_unchanged():
     app.dependency_overrides[funnel_api.get_events] = lambda: events
     app.dependency_overrides[suggestions_api.get_ratings] = lambda: ratings
 
-    body = TestClient(app).get("/analytics/products/1/suggestions").json()
+    body = TestClient(app, headers={"X-Motive-Key": "mock"}).get("/analytics/products/1/suggestions").json()
 
     assert set(body) == {"itemid", "suggestions"}
     assert body["suggestions"] == []

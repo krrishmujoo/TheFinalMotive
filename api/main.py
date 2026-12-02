@@ -1,3 +1,4 @@
+import logging
 import os
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from src.recommender import Recommender
 from src.llm.anthropic_provider import AnthropicProvider
+from src.llm.rule_based_provider import RuleBasedProvider
 from src.explanations import GroundedExplanationGenerator
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -22,6 +24,8 @@ from api.suggestions import router as suggestions_router
 # ============================================================
 # FastAPI application
 # ============================================================
+
+logger = logging.getLogger("motive.api")
 
 app = FastAPI(
     title="AI Recommender API",
@@ -282,38 +286,29 @@ def recommend(
 # Intelligent natural-language endpoint
 # ============================================================
 
+def parse_request_intent(query: str):
+    """(intent, parser name). Claude parses the request when it can; if it
+    can't be reached or fails, the rule-based parser takes over, so the
+    request still gets ranked instead of failing. Neither picks products."""
+    try:
+        return AnthropicProvider().parse_intent(query), "claude"
+    except Exception as exc:
+        logger.warning("Claude unavailable, using the rule-based parser: %s", exc)
+        return RuleBasedProvider().parse_intent(query), "rule_based"
+
+
 @app.post(
     "/recommend/intelligent"
 )
 def intelligent_recommendation(
     request: IntelligentRecommendationRequest
 ):
-    # 1. Initialize Claude only when needed
+    # 1-2. Parse natural language into a UserIntent: Claude first, the
+    # rule-based parser when Claude is unavailable (no key, network, outage).
 
-    try:
-        intent_provider = AnthropicProvider()
-
-    except RuntimeError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail=str(exc)
-        ) from exc
-
-    # 2. Parse natural language into UserIntent
-
-    try:
-        intent = intent_provider.parse_intent(
-            request.query
-        )
-
-    except Exception as exc:
-        raise HTTPException(
-            status_code=502,
-            detail=(
-                "Intent parsing failed: "
-                f"{exc}"
-            )
-        ) from exc
+    intent, intent_parser = parse_request_intent(
+        request.query
+    )
 
     # 3. Run ML recommender with evidence
 
@@ -391,6 +386,11 @@ def intelligent_recommendation(
 
         "parsed_intent":
             intent.to_dict(),
+
+        # Which parser read the request: "claude", or "rule_based" when
+        # Claude was unavailable.
+        "intent_parser":
+            intent_parser,
 
         "recommendations":
             recommendations,

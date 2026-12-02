@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Body, HTTPException, Query
+from fastapi import APIRouter, Body, Depends, HTTPException
+
+from api.stores import require_store
 
 from src.events import EventStore
 
@@ -15,10 +17,8 @@ event_store = EventStore()
 @router.post("/events")
 def receive_events(
     payload: Any = Body(..., description="One standard event, or a list of them."),
-    store: str = Query("mock", description="The store the events come from."),
+    store: str = Depends(require_store),
 ):
-    if not event_store.has_store(store):
-        raise HTTPException(status_code=404, detail=f"unknown store: {store}")
 
     events = payload if isinstance(payload, list) else [payload]
     if not events:

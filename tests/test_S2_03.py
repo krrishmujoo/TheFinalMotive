@@ -47,7 +47,7 @@ def client(events):
     app = FastAPI()
     app.include_router(funnel_api.router)
     app.dependency_overrides[funnel_api.get_events] = lambda: events
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 # Criterion 1
@@ -256,7 +256,7 @@ def test_S2_03_api_ties_broken_by_itemid():
     app = FastAPI()
     app.include_router(funnel_api.router)
     app.dependency_overrides[funnel_api.get_events] = lambda: tied
-    tie_client = TestClient(app)
+    tie_client = TestClient(app, headers={"X-Motive-Key": "mock"})
 
     top = tie_client.get("/analytics/products/funnel").json()
     bottom = tie_client.get(
@@ -287,7 +287,7 @@ def test_S2_03_api_invalid_query_returns_422(client, params):
 def _app_with_real_events_dependency():
     app = FastAPI()
     app.include_router(funnel_api.router)
-    return TestClient(app)
+    return TestClient(app, headers={"X-Motive-Key": "mock"})
 
 
 def test_S2_03_api_returns_503_without_events_file(monkeypatch, tmp_path):
@@ -315,7 +315,7 @@ def test_S2_03_main_app_routes_analytics_to_funnel(monkeypatch):
     import api.main as api_main
 
     monkeypatch.setenv(funnel_api.EVENTS_PATH_ENV, str(FIXTURE))
-    client = TestClient(api_main.app)
+    client = TestClient(api_main.app, headers={"X-Motive-Key": "mock"})
 
     response = client.get("/analytics/products/funnel")
     assert response.status_code == 200
@@ -336,7 +336,7 @@ def test_S2_03_default_events_are_the_mock_store(monkeypatch):
     monkeypatch.delenv(funnel_api.EVENTS_PATH_ENV, raising=False)
 
     assert funnel_api.DEFAULT_EVENTS_PATH.resolve() == MOCK_EVENTS
-    events = funnel_api.get_events()
+    events = funnel_api.get_events("mock")
     assert len(events) > 0
 
 
@@ -397,7 +397,7 @@ def test_S2_03_unknown_product_is_404_not_zeros(monkeypatch):
     from api.main import app as main_app
 
     monkeypatch.delenv(funnel_api.EVENTS_PATH_ENV, raising=False)
-    client = TestClient(main_app)
+    client = TestClient(main_app, headers={"X-Motive-Key": "mock"})
     assert client.get("/analytics/products/999999999/funnel").status_code == 404
 
     catalog_item = next(iter(funnel_api.known_items()))

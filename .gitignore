@@ -51,3 +51,7 @@ artifacts/stores/*/reranker_logistic.pkl
 
 # Events received through POST /events
 data/received/
+
+# Issued store API keys (hashes only, but never commit them)
+data/store_keys.json
+data/store_keys.tmp

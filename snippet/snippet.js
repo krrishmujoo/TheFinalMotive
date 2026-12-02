@@ -95,9 +95,9 @@
       itemid: id,
     };
     try {
-      fetch(host + "/events?store=" + encodeURIComponent(store), {
+      fetch(host + "/events", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Motive-Key": store },
         body: JSON.stringify(body),
         keepalive: true,
       }).catch(function () {});
@@ -197,11 +197,10 @@
     if (itemid !== null) send("view", itemid);
 
     var url =
-      host + "/snippet/recommendations?store=" + encodeURIComponent(store) +
-      "&visitorid=" + visitorId() + "&k=" + RECOMMENDATIONS +
+      host + "/snippet/recommendations?visitorid=" + visitorId() + "&k=" + RECOMMENDATIONS +
       (itemid !== null ? "&itemid=" + itemid : "");
 
-    fetch(url)
+    fetch(url, { headers: { "X-Motive-Key": store } })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();

@@ -11,6 +11,7 @@ import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 import api.events as events_api
+from api.stores import require_store
 from src.funnel import (
     default_as_of,
     funnel_records,
@@ -39,15 +40,15 @@ RATE_FIELDS = {"view_to_cart_rate", "cart_to_purchase_rate"}
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
 
-def known_items() -> set[int]:
+def known_items(store: str = "mock") -> set[int]:
     """Item IDs in the store's catalog (empty if it has none)."""
-    path = STORE_DIRS["mock"] / TABLE_FILES["products"]
+    path = STORE_DIRS[store] / TABLE_FILES["products"]
     if not path.is_file():
         return set()
     return {int(i) for i in pd.read_csv(path, usecols=["itemid"])["itemid"]}
 
 
-def get_events() -> pd.DataFrame:
+def get_events(store: str = Depends(require_store)) -> pd.DataFrame:
     """The store's events: its event data plus events received through POST /events.
 
     MOTIVE_EVENTS_PATH, when set, names one CSV to read instead (no received
@@ -56,7 +57,7 @@ def get_events() -> pd.DataFrame:
     already in the store's data counts once, as POST /events does.
     """
     override = os.getenv(EVENTS_PATH_ENV)
-    path = Path(override or DEFAULT_EVENTS_PATH)
+    path = Path(override or STORE_DIRS[store] / TABLE_FILES["events"])
 
     if not path.is_file():
         raise HTTPException(status_code=503, detail="No event data loaded.")
@@ -65,7 +66,7 @@ def get_events() -> pd.DataFrame:
         events = read_events(path)
         if override:
             return events
-        received = events_api.event_store.read("mock")
+        received = events_api.event_store.read(store)
     except ValueError as exc:
         raise HTTPException(
             status_code=503,
@@ -119,8 +120,9 @@ def single_product_funnel(
     start: Optional[datetime] = None,
     end: Optional[datetime] = None,
     events: pd.DataFrame = Depends(get_events),
+    store: str = Depends(require_store),
 ):
-    if itemid not in known_items() and not (events["itemid"] == itemid).any():
+    if itemid not in known_items(store) and not (events["itemid"] == itemid).any():
         raise HTTPException(status_code=404, detail=f"Unknown product: {itemid}")
     funnel = _funnel_or_400(events, start, end, itemids=[itemid])
     return funnel_records(funnel)[0]
