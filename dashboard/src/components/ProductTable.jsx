@@ -15,7 +15,7 @@ const COLUMNS = [
 
 export const EMPTY_TABLE = "No products have events in this date range.";
 
-export default function ProductTable() {
+export default function ProductTable({ storeKey = null }) {
   const [order, setOrder] = useState("top");
   const [n, setN] = useState(10);
   const [sortBy, setSortBy] = useState("views");
@@ -24,7 +24,7 @@ export default function ProductTable() {
 
   const range = useMemo(() => dateRange(from, to), [from, to]);
   const url = range.error ? null : funnelUrl({ order, n, sortBy, start: range.start, end: range.end });
-  const { status, data, error, retry } = useAnalytics(url);
+  const { status, data, error, retry } = useAnalytics(url, storeKey);
   const products = data?.products ?? [];
 
   function sortOn(field) {

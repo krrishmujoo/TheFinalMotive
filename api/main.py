@@ -15,6 +15,7 @@ from api.events import router as events_router
 from api.funnel import router as funnel_router
 from api.snippet import router as snippet_router
 from api.ratings import router as ratings_router
+from api.stores import router as stores_router
 from src.snippet_service import STORE_ORIGINS
 from api.suggestions import router as suggestions_router
 
@@ -77,6 +78,7 @@ API_PATH_PREFIXES = {
     "analytics",
     "snippet",
     "snippet.js",
+    "stores",
     "health",
     "docs",
     "redoc",
@@ -211,6 +213,7 @@ app.include_router(events_router)
 app.include_router(funnel_router)
 app.include_router(snippet_router)
 app.include_router(ratings_router)
+app.include_router(stores_router)
 app.include_router(suggestions_router)
 
 

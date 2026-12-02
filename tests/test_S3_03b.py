@@ -33,7 +33,8 @@ def test_S3_03b_dashboard_is_its_own_site():
         assert (DASHBOARD / name).is_file(), name
     config = read("vite.config.js")
     assert "port: 5175" in config
-    assert re.search(r"\"/analytics\":\s*\{\s*target: MOTIVE_API_URL", config)
+    assert '"/analytics": backend()' in config
+    assert "target: MOTIVE_API_URL" in config
     assert 'process.env.MOTIVE_API_URL || "http://127.0.0.1:8000"' in config
     assert '<div id="root"></div>' in read("index.html")
 
@@ -96,7 +97,8 @@ def test_S3_03b_backend_paths_are_the_two_analytics_get_routes():
 
 def test_S3_03b_only_api_js_calls_fetch_and_only_with_get():
     callers = [p.relative_to(DASHBOARD).as_posix() for p in source_files() if "fetch" in p.read_text()]
-    assert callers == ["src/lib/api.js"]
+    # api.js for analytics; session.js for the S3-03 store-key check.
+    assert callers == ["src/lib/api.js", "src/lib/session.js"]
     api = read("src/lib/api.js")
     assert 'method: "GET"' in api
     assert not re.search(r'method:\s*"(POST|PUT|PATCH|DELETE)"', api)
@@ -118,7 +120,7 @@ def test_S3_03b_app_renders_both_panels():
     app = read("src/App.jsx")
     for component in ("ProductTable", "TrendsPanel"):
         assert re.search(rf"^import {component} from ", app, re.M)
-        assert f"<{component} />" in app
+        assert f"<{component}" in app
 
 
 def test_S3_03b_panels_have_loading_error_and_empty_states():
