@@ -14,13 +14,17 @@ from src.evidence import RecommendationEvidenceBuilder
 
 
 class Recommender:
-    def __init__(self):
+    def __init__(self, config=None):
+        """config: a store's PipelineConfig (src/config.py). The default
+        loads the Retailrocket artifacts in artifacts/, as before."""
 
         # ==================================================
         # 1. LOAD CORE ARTIFACTS
         # ==================================================
 
-        artifacts = load_artifacts()
+        artifacts = load_artifacts(
+            config.artifact_dir if config is not None else None
+        )
 
         self.user_item_strength = artifacts[
             "user_item_strength"
@@ -76,7 +80,9 @@ class Recommender:
         )
 
         covisitation_path = (
-            project_root
+            config.covisitation_path
+            if config is not None
+            else project_root
             / "artifacts"
             / "reranker_covisitation.pkl"
         )
@@ -117,7 +123,13 @@ class Recommender:
         # 8. TRAINED TREE RERANKER
         # ==================================================
 
-        self.reranker = TreeReranker()
+        self.reranker = TreeReranker(
+            model_path=(
+                config.tree_model_path
+                if config is not None
+                else None
+            )
+        )
 
         # ==================================================
         # 9. INTENT RANKING ADJUSTER

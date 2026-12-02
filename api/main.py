@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -12,6 +13,9 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.events import router as events_router
 from api.funnel import router as funnel_router
+from api.snippet import router as snippet_router
+from api.ratings import router as ratings_router
+from src.snippet_service import STORE_ORIGINS
 from api.suggestions import router as suggestions_router
 
 # ============================================================
@@ -29,12 +33,29 @@ app = FastAPI(
     ),
 
 )
+# Origins allowed to call the API from a browser: Motive's own frontend in
+# development, every store's site (the snippet runs there), and any extra
+# origins set with MOTIVE_ALLOWED_ORIGINS (comma-separated) when hosting.
+DEV_ORIGINS = (
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+)
+ALLOWED_ORIGINS_ENV = "MOTIVE_ALLOWED_ORIGINS"
+
+
+def allowed_origins() -> list[str]:
+    extra = os.getenv(ALLOWED_ORIGINS_ENV, "")
+    origins = [
+        *DEV_ORIGINS,
+        *(o for site in STORE_ORIGINS.values() for o in site),
+        *(o.strip().rstrip("/") for o in extra.split(",") if o.strip()),
+    ]
+    return list(dict.fromkeys(origins))
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -54,6 +75,8 @@ API_PATH_PREFIXES = {
     "recommend",
     "events",
     "analytics",
+    "snippet",
+    "snippet.js",
     "health",
     "docs",
     "redoc",
@@ -186,6 +209,8 @@ def root():
 
 app.include_router(events_router)
 app.include_router(funnel_router)
+app.include_router(snippet_router)
+app.include_router(ratings_router)
 app.include_router(suggestions_router)
 
 
@@ -434,7 +459,14 @@ def serve_frontend(full_path: str):
     ):
         return FileResponse(candidate)
 
-    # Any other client-side route gets the SPA shell.
+    # The frontend routes with #fragments, so only the root serves the
+    # page. Any other path is a mistake and gets a real 404.
+    if full_path:
+        raise HTTPException(
+            status_code=404,
+            detail="Not Found"
+        )
+
     return FileResponse(
         FRONTEND_INDEX,
         headers=INDEX_HEADERS
